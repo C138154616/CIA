@@ -1,0 +1,2228 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CIA — Dossier Technique Complet · Master Ingénierie Informatique</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,700;12..96,800&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #07090f;
+  --bg2: #0d1117;
+  --bg3: #161b27;
+  --surface: #1a2133;
+  --surface2: #1f2840;
+  --border: #2a3550;
+  --border-bright: #3d5080;
+  --text: #e8edf5;
+  --text-soft: #8fa3c8;
+  --text-muted: #546480;
+  --blue: #4f8ef7;
+  --blue-bright: #6ea8ff;
+  --blue-dim: #1e3a6e;
+  --cyan: #22d3ee;
+  --cyan-dim: #0e3a44;
+  --green: #34d399;
+  --green-dim: #0d3326;
+  --amber: #fbbf24;
+  --amber-dim: #3a2800;
+  --red: #f87171;
+  --red-dim: #3d0f0f;
+  --purple: #a78bfa;
+  --purple-dim: #2e1f5e;
+  --orange: #fb923c;
+  --orange-dim: #3d1a06;
+  --teal: #2dd4bf;
+
+  --font-display: 'Bricolage Grotesque', sans-serif;
+  --font-body: 'Crimson Pro', serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --radius: 8px;
+  --radius-lg: 14px;
+  --shadow: 0 4px 24px rgba(0,0,0,0.4);
+  --shadow-lg: 0 12px 48px rgba(0,0,0,0.6);
+  --glow-blue: 0 0 20px rgba(79,142,247,0.15);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body { font-family: var(--font-body); background: var(--bg); color: var(--text); line-height: 1.7; }
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg2); }
+::-webkit-scrollbar-thumb { background: var(--border-bright); border-radius: 3px; }
+
+/* ── UTILITY ── */
+.mono { font-family: var(--font-mono); }
+.display { font-family: var(--font-display); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  background: radial-gradient(ellipse 120% 80% at 60% 40%, #0d2a5e 0%, #07090f 60%);
+  position: relative;
+  overflow: hidden;
+  padding: 60px;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(79,142,247,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(79,142,247,0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  top: -200px; right: -200px;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(79,142,247,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0;
+}
+.hero-logo {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.hero-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--green);
+  background: var(--green-dim);
+  border: 1px solid rgba(52,211,153,0.3);
+  padding: 5px 12px;
+  border-radius: 20px;
+}
+.hero-status::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+.hero-center {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 80px 0 40px;
+}
+.hero-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 24px;
+  opacity: 0.8;
+}
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(52px, 8vw, 96px);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -2px;
+  margin-bottom: 32px;
+}
+.hero-title .accent { color: var(--blue-bright); }
+.hero-title .line2 { display: block; color: var(--text-soft); font-weight: 300; font-size: 0.55em; letter-spacing: 0; line-height: 1.4; margin-top: 12px; }
+.hero-desc {
+  max-width: 580px;
+  font-size: 18px;
+  color: var(--text-soft);
+  font-weight: 300;
+  line-height: 1.8;
+  margin-bottom: 48px;
+}
+.hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 48px;
+}
+.hero-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 1px;
+  padding: 6px 14px;
+  border-radius: 4px;
+  border: 1px solid;
+}
+.hero-tag.blue { color: var(--blue-bright); background: rgba(79,142,247,0.08); border-color: rgba(79,142,247,0.3); }
+.hero-tag.green { color: var(--green); background: var(--green-dim); border-color: rgba(52,211,153,0.3); }
+.hero-tag.amber { color: var(--amber); background: var(--amber-dim); border-color: rgba(251,191,36,0.3); }
+.hero-tag.purple { color: var(--purple); background: var(--purple-dim); border-color: rgba(167,139,250,0.3); }
+.hero-tag.cyan { color: var(--cyan); background: var(--cyan-dim); border-color: rgba(34,211,238,0.3); }
+
+.hero-scroll {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.hero-scroll-line { width: 40px; height: 1px; background: var(--text-muted); }
+
+.hero-bottom {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.hero-stat {
+  background: var(--bg2);
+  padding: 24px;
+  text-align: center;
+}
+.hero-stat .num {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--blue-bright);
+  display: block;
+}
+.hero-stat .label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* ── STICKY NAV ── */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  background: rgba(13,17,23,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 0 60px;
+}
+.nav-inner::-webkit-scrollbar { display: none; }
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 18px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+.nav-link:hover { color: var(--blue-bright); border-bottom-color: var(--blue); }
+.nav-num { color: var(--border-bright); font-size: 10px; }
+
+/* ── MAIN LAYOUT ── */
+main { max-width: 1100px; margin: 0 auto; padding: 80px 60px; }
+
+/* ── SECTION HEADERS ── */
+.sec-header {
+  margin-bottom: 48px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--border);
+}
+.sec-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 12px;
+  display: block;
+}
+.sec-title {
+  font-family: var(--font-display);
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -1px;
+  margin-bottom: 16px;
+}
+.sec-desc {
+  font-size: 17px;
+  color: var(--text-soft);
+  max-width: 700px;
+  line-height: 1.8;
+}
+
+section { margin-bottom: 100px; scroll-margin-top: 70px; }
+
+/* ── CARDS ── */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 24px 0; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin: 24px 0; }
+.span-2 { grid-column: span 2; }
+.span-3 { grid-column: span 3; }
+
+.card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.card:hover { border-color: var(--border-bright); box-shadow: var(--glow-blue); }
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.card-icon { font-size: 20px; }
+.card-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.card h3 {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: var(--text);
+}
+.card p { font-size: 15px; color: var(--text-soft); line-height: 1.75; margin-bottom: 8px; }
+.card p:last-child { margin-bottom: 0; }
+.card strong { color: var(--blue-bright); font-weight: 600; }
+
+/* ── TECH CARD ── */
+.tech-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: 40px;
+}
+.tech-card-header {
+  padding: 28px 32px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.tech-emoji { font-size: 36px; }
+.tech-badge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 3px;
+  margin-bottom: 6px;
+  display: inline-block;
+}
+.tech-card-header h2 {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 800;
+  margin: 4px 0;
+}
+.tech-subtitle { font-size: 15px; color: var(--text-muted); font-style: italic; }
+
+.tech-body { padding: 0; }
+.tech-section {
+  padding: 24px 32px;
+  border-bottom: 1px solid var(--border);
+}
+.tech-section:last-child { border-bottom: none; }
+.tech-section-title {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tech-section-title::before { content: '◆'; font-size: 8px; }
+.tech-section p { font-size: 15px; color: var(--text-soft); line-height: 1.8; margin-bottom: 10px; }
+.tech-section p:last-child { margin-bottom: 0; }
+.tech-section strong { color: var(--text); }
+
+/* ── ANALOGY BOX ── */
+.analogy {
+  background: linear-gradient(135deg, var(--blue-dim), rgba(14,58,68,0.4));
+  border: 1px solid rgba(79,142,247,0.2);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  margin: 16px 0;
+}
+.analogy-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--cyan);
+  margin-bottom: 10px;
+}
+.analogy p { font-size: 15px; color: #a8c4e8; line-height: 1.8; margin: 0; font-style: italic; }
+
+/* ── BULLET LIST ── */
+ul.blist { list-style: none; padding: 0; margin: 12px 0; }
+ul.blist li {
+  display: flex;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 15px;
+  color: var(--text-soft);
+  line-height: 1.65;
+}
+ul.blist li:last-child { border-bottom: none; }
+ul.blist li::before { content: '▸'; color: var(--blue); font-size: 11px; flex-shrink: 0; margin-top: 4px; }
+ul.blist li strong { color: var(--blue-bright); }
+
+/* ── TABLE ── */
+.tbl-wrap { overflow-x: auto; margin: 20px 0; border-radius: var(--radius-lg); border: 1px solid var(--border); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+table th {
+  background: var(--surface2);
+  color: var(--text-soft);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-bright);
+}
+table td {
+  padding: 12px 16px;
+  color: var(--text-soft);
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  line-height: 1.55;
+}
+table tr:last-child td { border-bottom: none; }
+table tr:hover td { background: rgba(79,142,247,0.04); }
+table td:first-child { color: var(--text); font-weight: 500; }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-family: var(--font-mono); font-size: 11px; font-weight: 700; }
+.badge-green { background: var(--green-dim); color: var(--green); border: 1px solid rgba(52,211,153,0.3); }
+.badge-red { background: var(--red-dim); color: var(--red); border: 1px solid rgba(248,113,113,0.3); }
+.badge-amber { background: var(--amber-dim); color: var(--amber); border: 1px solid rgba(251,191,36,0.3); }
+.badge-blue { background: var(--blue-dim); color: var(--blue-bright); border: 1px solid rgba(79,142,247,0.3); }
+
+/* ── CALLOUT ── */
+.callout {
+  display: flex;
+  gap: 16px;
+  padding: 20px 24px;
+  border-radius: var(--radius);
+  margin: 20px 0;
+  border: 1px solid;
+}
+.callout.info { background: rgba(79,142,247,0.06); border-color: rgba(79,142,247,0.2); }
+.callout.warn { background: rgba(251,191,36,0.06); border-color: rgba(251,191,36,0.2); }
+.callout.success { background: rgba(52,211,153,0.06); border-color: rgba(52,211,153,0.2); }
+.callout.insight { background: rgba(167,139,250,0.06); border-color: rgba(167,139,250,0.2); }
+.callout.danger { background: rgba(248,113,113,0.06); border-color: rgba(248,113,113,0.2); }
+.callout-icon { font-size: 20px; flex-shrink: 0; }
+.callout-body { flex: 1; }
+.callout-title {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+.callout.info .callout-title { color: var(--blue-bright); }
+.callout.warn .callout-title { color: var(--amber); }
+.callout.success .callout-title { color: var(--green); }
+.callout.insight .callout-title { color: var(--purple); }
+.callout.danger .callout-title { color: var(--red); }
+.callout-body p { font-size: 14.5px; color: var(--text-soft); line-height: 1.75; margin: 0 0 8px; }
+.callout-body p:last-child { margin-bottom: 0; }
+
+/* ── CODE BLOCK ── */
+.code {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  overflow-x: auto;
+  margin: 16px 0;
+}
+.code pre { font-family: var(--font-mono); font-size: 13px; line-height: 1.7; color: #a8c4e8; }
+.cm { color: var(--text-muted); }
+.ck { color: var(--cyan); }
+.cv { color: var(--green); }
+.cs { color: var(--amber); }
+.cp { color: var(--purple); }
+
+/* ── CHIPS ── */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+.chip {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 4px 12px;
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--text-soft);
+  border: 1px solid var(--border);
+}
+
+/* ── DIVIDER ── */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, var(--blue), transparent);
+  margin: 80px 0;
+  opacity: 0.4;
+}
+
+/* ── ASCII DIAGRAM ── */
+.ascii-wrap {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  overflow-x: auto;
+  margin: 24px 0;
+}
+.ascii-wrap pre {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-soft);
+  white-space: pre;
+}
+.ai { color: var(--blue-bright); }
+.ag { color: var(--green); }
+.aa { color: var(--amber); }
+.ar { color: var(--red); }
+.ap { color: var(--purple); }
+.ac { color: var(--cyan); }
+
+/* ── GANTT ── */
+.gantt { margin: 24px 0; }
+.gantt-row {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 0;
+  margin-bottom: 4px;
+  align-items: center;
+}
+.gantt-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-soft);
+  padding-right: 16px;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.gantt-bar-wrap { background: var(--bg2); border-radius: 4px; height: 28px; position: relative; overflow: hidden; }
+.gantt-bar {
+  position: absolute;
+  top: 4px;
+  height: 20px;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.gantt-weeks {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 0;
+  margin-bottom: 8px;
+}
+.gantt-week-labels {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  padding-left: 4px;
+}
+.gantt-week-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  text-align: center;
+}
+.gantt-phase-label {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin: 20px 0 8px;
+  grid-column: 1 / -1;
+  padding-left: 0;
+}
+
+/* ── SPRINT CARD ── */
+.sprint {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+.sprint-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.sprint-title {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+}
+.sprint-meta {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.sprint-dur {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+.sprint-body { padding: 20px 24px; }
+.sprint-goal {
+  font-size: 15px;
+  color: var(--text-soft);
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  background: rgba(79,142,247,0.05);
+  border-left: 3px solid var(--blue);
+  border-radius: 0 4px 4px 0;
+  font-style: italic;
+}
+.ticket-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ticket {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 12px;
+}
+.ticket-id {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.ticket-text { font-size: 13.5px; color: var(--text-soft); line-height: 1.5; }
+.ticket-prio {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.p0 { background: var(--red-dim); color: var(--red); }
+.p1 { background: var(--amber-dim); color: var(--amber); }
+.p2 { background: var(--blue-dim); color: var(--blue-bright); }
+.p3 { background: var(--bg3); color: var(--text-muted); }
+
+/* ── MILESTONE ── */
+.milestones { margin: 24px 0; }
+.milestone {
+  display: flex;
+  gap: 20px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+}
+.milestone:last-child { border-bottom: none; }
+.ms-left { display: flex; flex-direction: column; align-items: center; gap: 0; flex-shrink: 0; width: 60px; }
+.ms-circle {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.ms-line { width: 2px; flex: 1; background: var(--border); min-height: 20px; }
+.ms-right { flex: 1; padding-top: 8px; }
+.ms-week { font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px; }
+.ms-title { font-family: var(--font-display); font-size: 19px; font-weight: 700; margin-bottom: 8px; }
+.ms-desc { font-size: 14.5px; color: var(--text-soft); line-height: 1.7; }
+.ms-deliverables { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.ms-del { font-family: var(--font-mono); font-size: 11px; padding: 3px 10px; border-radius: 4px; background: var(--surface); color: var(--text-muted); border: 1px solid var(--border); }
+
+/* ── RISK TABLE ── */
+.risk-matrix { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin: 24px 0; }
+.risk-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+.risk-card.critical { border-color: rgba(248,113,113,0.4); background: rgba(248,113,113,0.04); }
+.risk-card.high { border-color: rgba(251,191,36,0.4); background: rgba(251,191,36,0.04); }
+.risk-card.medium { border-color: rgba(79,142,247,0.4); background: rgba(79,142,247,0.04); }
+.risk-level { font-family: var(--font-mono); font-size: 9px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+.risk-card.critical .risk-level { color: var(--red); }
+.risk-card.high .risk-level { color: var(--amber); }
+.risk-card.medium .risk-level { color: var(--blue-bright); }
+.risk-name { font-family: var(--font-display); font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+.risk-desc { font-size: 13px; color: var(--text-muted); line-height: 1.6; margin-bottom: 10px; }
+.risk-mit { font-size: 12.5px; color: var(--text-soft); line-height: 1.6; padding-top: 8px; border-top: 1px solid var(--border); }
+.risk-mit-label { font-family: var(--font-mono); font-size: 9px; color: var(--green); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; }
+
+/* ── FLOW DIAGRAM ── */
+.flow-conclusion {
+  background: linear-gradient(135deg, var(--surface) 0%, var(--bg2) 100%);
+  border: 1px solid var(--border-bright);
+  border-radius: var(--radius-lg);
+  padding: 40px;
+  margin: 40px 0;
+}
+.flow-conclusion h3 {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--blue-bright);
+  margin-bottom: 8px;
+}
+.flow-conclusion p { color: var(--text-soft); font-size: 15px; margin-bottom: 24px; }
+.flow-item {
+  display: flex;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+  align-items: flex-start;
+}
+.flow-item:last-child { border-bottom: none; }
+.flow-num {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: rgba(79,142,247,0.15);
+  border: 1px solid var(--blue);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+  color: var(--blue-bright);
+  flex-shrink: 0;
+}
+.flow-txt { font-size: 15px; color: var(--text-soft); line-height: 1.6; }
+.flow-txt strong { color: var(--text); }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  padding: 32px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+footer .ft-left { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); letter-spacing: 1px; }
+footer .ft-right { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); }
+
+@media (max-width: 768px) {
+  .hero { padding: 30px 20px; }
+  main { padding: 40px 20px; }
+  .hero-bottom { grid-template-columns: 1fr 1fr; }
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .span-2, .span-3 { grid-column: span 1; }
+  .ticket-grid { grid-template-columns: 1fr; }
+  .risk-matrix { grid-template-columns: 1fr; }
+  .gantt-row { grid-template-columns: 100px 1fr; }
+  .nav-inner { padding: 0 16px; }
+  footer { flex-direction: column; gap: 8px; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section class="hero">
+  <div class="hero-top">
+    <div class="hero-logo">CIA · Cloud Infrastructure Architects · Epitech</div>
+    <div class="hero-status">Infrastructure documentée · v3.0</div>
+  </div>
+  <div class="hero-center">
+    <div class="hero-eyebrow">// Master Ingénierie Informatique — Dossier Technique Complet</div>
+    <h1 class="hero-title">
+      <span class="accent">Hybrid</span><br>Infrastructure<br>
+      <span class="line2">Déploiement et sécurisation d'une infrastructure hybride Proxmox — Architecture, Technologies, Plan de développement</span>
+    </h1>
+    <div class="hero-tags">
+      <span class="hero-tag blue">Proxmox VE 8</span>
+      <span class="hero-tag green">OpenVPN Site-à-Site</span>
+      <span class="hero-tag amber">pfSense Firewall</span>
+      <span class="hero-tag purple">NetBox IPAM</span>
+      <span class="hero-tag cyan">ELK Stack</span>
+      <span class="hero-tag blue">Terraform + Ansible</span>
+      <span class="hero-tag green">Bastion SSH</span>
+    </div>
+    <div class="hero-scroll"><div class="hero-scroll-line"></div>SCROLL TO EXPLORE</div>
+  </div>
+  <div class="hero-bottom">
+    <div class="hero-stat"><span class="num">2</span><span class="label">Sites Proxmox</span></div>
+    <div class="hero-stat"><span class="num">6</span><span class="label">VMs max (3/site)</span></div>
+    <div class="hero-stat"><span class="num">10</span><span class="label">Semaines de dev</span></div>
+    <div class="hero-stat"><span class="num">7</span><span class="label">Technologies</span></div>
+  </div>
+</section>
+
+<!-- ═══════════════ NAV ═══════════════ -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#intro" class="nav-link"><span class="nav-num">00.</span> Contexte</a>
+    <a href="#benchmark" class="nav-link"><span class="nav-num">01.</span> Benchmark</a>
+    <a href="#hld" class="nav-link"><span class="nav-num">02.</span> Architecture HLD</a>
+    <a href="#lld" class="nav-link"><span class="nav-num">03.</span> Architecture LLD</a>
+    <a href="#technologies" class="nav-link"><span class="nav-num">04.</span> Technologies</a>
+    <a href="#devplan" class="nav-link"><span class="nav-num">05.</span> Plan de Dev</a>
+    <a href="#gestion" class="nav-link"><span class="nav-num">06.</span> Gestion Projet</a>
+    <a href="#securite" class="nav-link"><span class="nav-num">07.</span> Sécurité</a>
+    <a href="#runbook" class="nav-link"><span class="nav-num">08.</span> Runbook</a>
+  </div>
+</nav>
+
+<!-- ═══════════════ MAIN ═══════════════ -->
+<main>
+
+<!-- ═══════════════════════════════════════════════════════
+     00 — CONTEXTE
+════════════════════════════════════════════════════════ -->
+<section id="intro">
+  <div class="sec-header">
+    <span class="sec-num">// 00 · Contexte et Objectifs</span>
+    <h2 class="sec-title">Pourquoi ce projet ?</h2>
+    <p class="sec-desc">En tant que <em>Cloud Infrastructure Architect</em>, l'objectif est de concevoir, déployer et sécuriser une infrastructure hybride composée de deux sites Proxmox interconnectés, avec une stack de services managés et une approche entièrement automatisée.</p>
+  </div>
+
+  <div class="grid-2">
+    <div class="card span-2">
+      <div class="card-head"><span class="card-icon">🎯</span><span class="card-label">Mission principale</span></div>
+      <p>Ce projet vise à démontrer la maîtrise des <strong>concepts fondamentaux des infrastructures hybrides</strong> : virtualisation bare-metal, interconnexion sécurisée inter-sites, segmentation réseau, gestion automatisée des IP, observabilité centralisée, et bastionnement des accès. L'approche Infrastructure-as-Code garantit la reproductibilité et la scalabilité de l'ensemble.</p>
+      <p>Chaque choix technologique a fait l'objet d'une <strong>recherche approfondie et d'une analyse comparative</strong> : compréhension des mécanismes internes, évaluation des alternatives, et justification dans le contexte spécifique de ce projet.</p>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="card-icon">⚙️</span><span class="card-label">Contraintes techniques</span></div>
+      <ul class="blist">
+        <li><strong>3 VMs maximum</strong> par site Proxmox</li>
+        <li><strong>Stacks activement maintenues</strong> par la communauté open-source</li>
+        <li>Architecture <strong>scalable</strong> (ajout de sites futurs)</li>
+        <li>Maximum d'éléments <strong>déployés en IaC</strong></li>
+        <li>Documentation <strong>runbook + diagrammes</strong> obligatoire</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="card-icon">📦</span><span class="card-label">Stack imposée</span></div>
+      <ul class="blist">
+        <li><strong>Proxmox VE</strong> — hyperviseur bare-metal</li>
+        <li><strong>OpenVPN</strong> — tunnel VPN site-à-site</li>
+        <li><strong>pfSense</strong> — routeur/firewall FreeBSD</li>
+        <li><strong>NetBox</strong> — IPAM/DCIM source of truth</li>
+        <li><strong>Elasticsearch</strong> — centralisation des logs</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════════════════
+     01 — BENCHMARK
+════════════════════════════════════════════════════════ -->
+<section id="benchmark">
+  <div class="sec-header">
+    <span class="sec-num">// 01 · Benchmark des Solutions</span>
+    <h2 class="sec-title">Analyse comparative<br>des technologies</h2>
+    <p class="sec-desc">Pour chaque composant de la stack, j'ai étudié les alternatives disponibles, leurs forces et faiblesses, avant de justifier le choix retenu. Cette section reflète la démarche de recherche menée pour comprendre chaque outil en profondeur.</p>
+  </div>
+
+  <div class="tech-card">
+    <div class="tech-card-header">
+      <div class="tech-emoji">🖥️</div>
+      <div>
+        <span class="tech-badge" style="background:rgba(251,191,36,0.1);color:var(--amber);border:1px solid rgba(251,191,36,0.2);">Hyperviseur · Couche Fondamentale</span>
+        <h2>Hyperviseur de Virtualisation</h2>
+        <p class="tech-subtitle">La couche qui permet de faire tourner plusieurs OS sur une seule machine physique</p>
+      </div>
+    </div>
+    <div class="tech-body">
+      <div class="tech-section">
+        <div class="tech-section-title">Matrice comparative</div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Solution</th><th>Type</th><th>Licence</th><th>API/IaC</th><th>Ressources</th><th>Verdict</th></tr></thead>
+            <tbody>
+              <tr><td>Proxmox VE 8</td><td>Type 1 (KVM+LXC)</td><td>AGPL / Free</td><td>REST API + provider Terraform</td><td>Faibles</td><td><span class="badge badge-green">✓ RETENU</span></td></tr>
+              <tr><td>VMware ESXi</td><td>Type 1</td><td>Propriétaire (Broadcom)</td><td>vSphere API</td><td>Moyennes</td><td><span class="badge badge-red">✗ Licence</span></td></tr>
+              <tr><td>XCP-ng</td><td>Type 1 (Xen)</td><td>AGPL</td><td>XAPI limitée</td><td>Faibles</td><td><span class="badge badge-amber">~ Alternatif</span></td></tr>
+              <tr><td>VirtualBox</td><td>Type 2</td><td>GPL + Ext Pack</td><td>VBoxManage CLI</td><td>Élevées (OS hôte)</td><td><span class="badge badge-red">✗ Type 2</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout info">
+          <div class="callout-icon">💡</div>
+          <div class="callout-body">
+            <div class="callout-title">Pourquoi Proxmox domine en open-source</div>
+            <p>La suppression de la licence gratuite VMware ESXi par Broadcom en 2024 a provoqué une migration massive vers Proxmox dans l'industrie. Proxmox combine KVM (virtualisation complète exploitant les extensions CPU Intel VT-x/AMD-V) et LXC (conteneurs légers) dans une interface unifiée, avec un provider Terraform officiel <code>bpg/proxmox</code> activement maintenu. C'est le choix de référence pour les labs et PME en 2025.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tech-card">
+    <div class="tech-card-header">
+      <div class="tech-emoji">🔐</div>
+      <div>
+        <span class="tech-badge" style="background:rgba(167,139,250,0.1);color:var(--purple);border:1px solid rgba(167,139,250,0.2);">VPN · Chiffrement · PKI</span>
+        <h2>Solution VPN Site-à-Site</h2>
+        <p class="tech-subtitle">Interconnexion chiffrée permanente entre les deux réseaux distants</p>
+      </div>
+    </div>
+    <div class="tech-body">
+      <div class="tech-section">
+        <div class="tech-section-title">Matrice comparative</div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Solution</th><th>Protocole</th><th>Chiffrement</th><th>PKI</th><th>pfSense natif</th><th>Verdict</th></tr></thead>
+            <tbody>
+              <tr><td>OpenVPN CE</td><td>TLS/SSL sur UDP</td><td>AES-256-GCM</td><td>Oui (EasyRSA)</td><td>Oui — intégré</td><td><span class="badge badge-green">✓ RETENU</span></td></tr>
+              <tr><td>WireGuard</td><td>UDP / Noise Protocol</td><td>ChaCha20-Poly1305</td><td>Clés pré-partagées</td><td>Oui (récent)</td><td><span class="badge badge-amber">~ Moderne mais imposé</span></td></tr>
+              <tr><td>IPsec / StrongSwan</td><td>IPsec IKEv2</td><td>AES-256</td><td>Oui (complexe)</td><td>Oui</td><td><span class="badge badge-red">✗ Trop complexe</span></td></tr>
+              <tr><td>Tailscale</td><td>WireGuard/mesh</td><td>ChaCha20</td><td>Centralisé (SaaS)</td><td>Non</td><td><span class="badge badge-red">✗ SaaS dépendant</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout warn">
+          <div class="callout-icon">⚖️</div>
+          <div class="callout-body">
+            <div class="callout-title">Analyse honnête : OpenVPN vs WireGuard</div>
+            <p>WireGuard est objectivement supérieur sur les performances (4 000 lignes de code vs 100 000+ pour OpenVPN, protocole Noise Framework plus moderne, latence réduite). Si j'avais le libre choix en 2025, WireGuard serait ma première option. OpenVPN est imposé par le sujet — son avantage reste son intégration native dans pfSense avec GUI complète, sa PKI X.509 adaptée au site-à-site multi-sites, et sa maturité de 20+ ans de déploiements critiques.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tech-card">
+    <div class="tech-card-header">
+      <div class="tech-emoji">🛡️</div>
+      <div>
+        <span class="tech-badge" style="background:rgba(52,211,153,0.1);color:var(--green);border:1px solid rgba(52,211,153,0.2);">Firewall · Routeur · DNS · VPN Gateway</span>
+        <h2>Firewall / Routeur</h2>
+        <p class="tech-subtitle">Gardien du périmètre réseau, filtre tout ce qui entre et sort de chaque site</p>
+      </div>
+    </div>
+    <div class="tech-body">
+      <div class="tech-section">
+        <div class="tech-section-title">Matrice comparative</div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Solution</th><th>Base OS</th><th>Interface</th><th>API/IaC</th><th>Stateful</th><th>Verdict</th></tr></thead>
+            <tbody>
+              <tr><td>pfSense CE 2.7</td><td>FreeBSD / pf</td><td>WebGUI complète</td><td>fauxAPI + Ansible</td><td>Oui</td><td><span class="badge badge-green">✓ RETENU</span></td></tr>
+              <tr><td>OPNsense</td><td>FreeBSD / pf</td><td>WebGUI moderne</td><td>REST API native</td><td>Oui</td><td><span class="badge badge-amber">~ Supérieur techniquement</span></td></tr>
+              <tr><td>VyOS</td><td>Linux / nftables</td><td>CLI uniquement</td><td>Ansible natif</td><td>Oui</td><td><span class="badge badge-amber">~ Bon pour réseau</span></td></tr>
+              <tr><td>iptables/nftables</td><td>Linux kernel</td><td>Aucune</td><td>Scripts bash</td><td>Partiel</td><td><span class="badge badge-red">✗ Pas de GUI</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="tech-card" style="margin-bottom:0">
+      <div class="tech-card-header">
+        <div class="tech-emoji">📋</div>
+        <div>
+          <span class="tech-badge" style="background:rgba(251,191,36,0.1);color:var(--amber);">IPAM · DCIM</span>
+          <h2 style="font-size:22px">NetBox 3.7+</h2>
+          <p class="tech-subtitle">Source de vérité réseau</p>
+        </div>
+      </div>
+      <div class="tech-body">
+        <div class="tech-section">
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Solution</th><th>API</th><th>DCIM</th><th>Verdict</th></tr></thead>
+              <tbody>
+                <tr><td>NetBox 3.7+</td><td>Complète</td><td>Oui</td><td><span class="badge badge-green">✓ RETENU</span></td></tr>
+                <tr><td>phpIPAM</td><td>Limitée</td><td>Non</td><td><span class="badge badge-red">✗ Limité</span></td></tr>
+                <tr><td>InfoBlox DDI</td><td>Complète</td><td>Oui</td><td><span class="badge badge-red">✗ Payant</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="tech-card" style="margin-bottom:0">
+      <div class="tech-card-header">
+        <div class="tech-emoji">📊</div>
+        <div>
+          <span class="tech-badge" style="background:rgba(34,211,238,0.1);color:var(--cyan);">Logs · Monitoring</span>
+          <h2 style="font-size:22px">Observabilité</h2>
+          <p class="tech-subtitle">Centralisation et analyse des logs</p>
+        </div>
+      </div>
+      <div class="tech-body">
+        <div class="tech-section">
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Solution</th><th>Full-text</th><th>RAM</th><th>Verdict</th></tr></thead>
+              <tbody>
+                <tr><td>ELK Stack 8.x</td><td>Oui</td><td>~3 GB</td><td><span class="badge badge-green">✓ RETENU</span></td></tr>
+                <tr><td>Loki + Grafana</td><td>Labels seuls</td><td>~500 MB</td><td><span class="badge badge-amber">~ Léger</span></td></tr>
+                <tr><td>Graylog</td><td>Oui</td><td>~5 GB</td><td><span class="badge badge-red">✗ Trop lourd</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top: 20px;">
+    <div class="tech-card">
+      <div class="tech-card-header">
+        <div class="tech-emoji">⚙️</div>
+        <div>
+          <span class="tech-badge" style="background:rgba(79,142,247,0.1);color:var(--blue-bright);">IaC · Provisionning · Configuration</span>
+          <h2>Infrastructure as Code — Terraform + Ansible</h2>
+          <p class="tech-subtitle">Provisionning déclaratif et gestion de configuration automatisée</p>
+        </div>
+      </div>
+      <div class="tech-body">
+        <div class="tech-section">
+          <div class="tech-section-title">Complémentarité des outils</div>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Outil</th><th>Rôle</th><th>Langage</th><th>Proxmox</th><th>Idempotent</th><th>Verdict</th></tr></thead>
+              <tbody>
+                <tr><td>Terraform (OpenTofu)</td><td>Cycle de vie VMs / Réseau</td><td>HCL déclaratif</td><td>Provider bpg/proxmox</td><td>Oui (state)</td><td><span class="badge badge-green">✓ RETENU</span></td></tr>
+                <tr><td>Ansible</td><td>Configuration / Post-deploy</td><td>YAML/Jinja2</td><td>Modules community</td><td>Oui (modules)</td><td><span class="badge badge-green">✓ RETENU</span></td></tr>
+                <tr><td>Pulumi</td><td>Provisionning</td><td>Python/TS/Go</td><td>Limité</td><td>Oui</td><td><span class="badge badge-red">✗ Support limité</span></td></tr>
+                <tr><td>Chef / Puppet</td><td>Config management</td><td>Ruby DSL</td><td>Aucun</td><td>Oui</td><td><span class="badge badge-red">✗ Agent requis</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════════════════
+     02 — ARCHITECTURE HLD
+════════════════════════════════════════════════════════ -->
+<section id="hld">
+  <div class="sec-header">
+    <span class="sec-num">// 02 · High-Level Design</span>
+    <h2 class="sec-title">Architecture HLD</h2>
+    <p class="sec-desc">Vue d'ensemble de l'infrastructure hybride : topologie, flux de communication, segmentation réseau et services par site. Le HLD donne une vision macro sans entrer dans les détails de configuration.</p>
+  </div>
+
+  <div class="ascii-wrap">
+    <pre>
+<span class="ai">╔══════════════════════════════════════════════════════════════════════════════════════════╗</span>
+<span class="ai">║                            INTERNET PUBLIC                                              ║</span>
+<span class="ai">╚═══════════╦══════════════════════════════════════╦═══════════════════════════════════════╝</span>
+            <span class="ai">║ WAN S1 (IP publique)</span>                 <span class="ai">║ WAN S2 (IP publique)</span>
+            <span class="ag">▼</span>                                     <span class="ag">▼</span>
+<span class="ar">┌─────────────────────────────────┐</span>           <span class="ap">┌─────────────────────────────────────┐</span>
+<span class="ar">│  SITE 1 — On-Premise            │</span>           <span class="ap">│  SITE 2 — Remote                    │</span>
+<span class="ar">│  Proxmox Node 1                 │</span>           <span class="ap">│  Proxmox Node 2                     │</span>
+<span class="ar">│                                 │</span>           <span class="ap">│                                     │</span>
+<span class="ar">│  ┌─────────────────────────┐   │</span>           <span class="ap">│   ┌─────────────────────────┐       │</span>
+<span class="ar">│  │ VM1 — pfSense S1        │   │</span>           <span class="ap">│   │ VM1 — pfSense S2        │       │</span>
+<span class="ar">│  │ 10.1.0.1/24             │   │</span>           <span class="ap">│   │ 10.2.0.1/24             │       │</span>
+<span class="ar">│  │ • VPN Server (UDP 1194) │◄──┼───────────┼──►│ • VPN Client            │       │</span>
+<span class="ar">│  │ • DNS Unbound           │   │</span> <span class="ac">OpenVPN</span>  <span class="ap">│   │ • DNS Forwarder         │       │</span>
+<span class="ar">│  │ • Firewall S1           │   │</span> <span class="ac">AES-256  </span> <span class="ap">│   │ • Firewall S2           │       │</span>
+<span class="ar">│  └────────────┬────────────┘   │</span>           <span class="ap">│   └──────────┬──────────────┘       │</span>
+<span class="ar">│               │ LAN 10.1.0.0/24│</span>           <span class="ap">│              │ DMZ 10.2.1.0/24       │</span>
+<span class="ar">│  ┌────────────┴────────────┐   │</span>           <span class="ap">│   ┌──────────┴──────────────┐       │</span>
+<span class="ar">│  │ VM2 — NetBox            │   │</span>           <span class="ap">│   │ VM2 — Bastion SSH       │       │</span>
+<span class="ar">│  │ 10.1.0.10/24            │   │</span>           <span class="ap">│   │ 10.2.1.10/24 (DMZ)      │◄──────┼── Admin externe</span>
+<span class="ar">│  │ • IPAM / DCIM           │   │</span>           <span class="ap">│   │ • OpenSSH durci         │       │</span>
+<span class="ar">│  │ • Source of Truth       │   │</span>           <span class="ap">│   │ • ProxyJump vers LAN    │       │</span>
+<span class="ar">│  │ • API REST + pynetbox   │   │</span>           <span class="ap">│   └─────────────────────────┘       │</span>
+<span class="ar">│  └─────────────────────────┘   │</span>           <span class="ap">│              │ LAN 10.2.0.0/24       │</span>
+<span class="ar">│  ┌─────────────────────────┐   │</span>           <span class="ap">│   ┌──────────┴──────────────┐       │</span>
+<span class="ar">│  │ VM3 — ELK Stack         │   │</span>           <span class="ap">│   │ VM3 — Web Server        │       │</span>
+<span class="ar">│  │ 10.1.0.20/24            │◄──┼───────────┼───│ 10.2.0.10/24 (LAN only) │       │</span>
+<span class="ar">│  │ • Elasticsearch 8.x     │   │</span> <span class="ac">Logs via</span> <span class="ap">│   │ • NGINX (interne seul)  │       │</span>
+<span class="ar">│  │ • Kibana (port 5601)    │   │</span> <span class="ac">VPN TCP  </span> <span class="ap">│   │ • Filebeat agent        │       │</span>
+<span class="ar">│  │ • Filebeat agent        │   │</span> <span class="ac">5044     </span> <span class="ap">│   └─────────────────────────┘       │</span>
+<span class="ar">│  └─────────────────────────┘   │</span>           <span class="ap">│                                     │</span>
+<span class="ar">└─────────────────────────────────┘</span>           <span class="ap">└─────────────────────────────────────┘</span>
+
+<span class="ac">Tunnel VPN : 10.10.0.0/30 · Chiffrement AES-256-GCM · Auth PKI (RSA 4096) · UDP 1194</span>
+<span class="am" style="color:var(--text-muted)">DNS: site1.local ↔ site2.local (Unbound forwarding cross-site via tunnel VPN)</span>
+    </pre>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-head"><span class="card-icon">🗺️</span><span class="card-label">Plan d'adressage IP</span></div>
+      <div class="tbl-wrap" style="margin:8px 0 0">
+        <table>
+          <thead><tr><th>Réseau</th><th>Subnet</th><th>Usage</th></tr></thead>
+          <tbody>
+            <tr><td>LAN Site 1</td><td><code>10.1.0.0/24</code></td><td>Services core S1</td></tr>
+            <tr><td>LAN Site 2</td><td><code>10.2.0.0/24</code></td><td>Services appli S2</td></tr>
+            <tr><td>DMZ Site 2</td><td><code>10.2.1.0/24</code></td><td>Bastion SSH</td></tr>
+            <tr><td>VPN Tunnel</td><td><code>10.10.0.0/30</code></td><td>Lien inter-sites</td></tr>
+            <tr><td>Mgmt Proxmox S1</td><td><code>192.168.1.0/24</code></td><td>Hors-bande</td></tr>
+            <tr><td>Mgmt Proxmox S2</td><td><code>192.168.2.0/24</code></td><td>Hors-bande</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="card-icon">🔀</span><span class="card-label">Flux inter-sites autorisés</span></div>
+      <div class="tbl-wrap" style="margin:8px 0 0">
+        <table>
+          <thead><tr><th>Source</th><th>Dest.</th><th>Port</th></tr></thead>
+          <tbody>
+            <tr><td>pfSense S1</td><td>pfSense S2</td><td>UDP 1194</td></tr>
+            <tr><td>Admin ext.</td><td>Bastion S2</td><td>TCP 2222</td></tr>
+            <tr><td>Filebeat S2</td><td>ES S1</td><td>TCP 5044 / VPN</td></tr>
+            <tr><td>NetBox S1</td><td>VMs S2</td><td>TCP 443 / VPN</td></tr>
+            <tr><td>Admins VPN</td><td>Kibana S1</td><td>TCP 5601 / LAN</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout success">
+    <div class="callout-icon">📐</div>
+    <div class="callout-body">
+      <div class="callout-title">Extensibilité — Convention multi-sites</div>
+      <p>L'architecture est conçue pour accueillir des sites supplémentaires sans refonte. La convention d'adressage est : <strong>Site N → LAN 10.N.0.0/24, DMZ 10.N.1.0/24</strong>. Le VPN hub-and-spoke sur pfSense S1 gère les liaisons avec chaque site distant via un <code>iroute</code> dédié. NetBox et ELK sont centraux sur S1 — les agents (Filebeat, pynetbox) de chaque site s'y connectent via le VPN.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════════════════
+     03 — ARCHITECTURE LLD
+════════════════════════════════════════════════════════ -->
+<section id="lld">
+  <div class="sec-header">
+    <span class="sec-num">// 03 · Low-Level Design</span>
+    <h2 class="sec-title">Architecture LLD</h2>
+    <p class="sec-desc">Configurations détaillées : paramètres OpenVPN, règles pfSense, hardening Bastion, configuration ELK et NetBox, DNS forwarding. Ce niveau de détail permet la reproduction exacte de l'infrastructure.</p>
+  </div>
+
+  <h3 style="font-family:var(--font-display);font-size:22px;margin-bottom:16px;color:var(--blue-bright);">3.1 — OpenVPN : Configuration Complète</h3>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-head"><span class="card-icon">🖥️</span><span class="card-label">Serveur — pfSense S1</span></div>
+      <div class="tbl-wrap" style="margin:8px 0 0">
+        <table>
+          <thead><tr><th>Paramètre</th><th>Valeur</th></tr></thead>
+          <tbody>
+            <tr><td>Mode</td><td>Site-to-Site TUN</td></tr>
+            <tr><td>Protocole / Port</td><td>UDP 1194</td></tr>
+            <tr><td>Chiffrement</td><td>AES-256-GCM</td></tr>
+            <tr><td>Auth HMAC</td><td>SHA-512</td></tr>
+            <tr><td>Subnet VPN</td><td>10.10.0.0/30</td></tr>
+            <tr><td>PKI</td><td>EasyRSA — RSA 4096</td></tr>
+            <tr><td>TLS Auth</td><td>ta.key (pré-partagée)</td></tr>
+            <tr><td>Routes poussées</td><td>10.1.0.0/24 → S2</td></tr>
+            <tr><td>Keepalive</td><td>10 60</td></tr>
+            <tr><td>Compression</td><td>Désactivée (sécurité)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="card-icon">💻</span><span class="card-label">Client — pfSense S2</span></div>
+      <div class="tbl-wrap" style="margin:8px 0 0">
+        <table>
+          <thead><tr><th>Paramètre</th><th>Valeur</th></tr></thead>
+          <tbody>
+            <tr><td>Mode</td><td>Client TLS</td></tr>
+            <tr><td>Remote</td><td>IP-publique-S1:1194/udp</td></tr>
+            <tr><td>Certificat client</td><td>site2.crt / site2.key</td></tr>
+            <tr><td>iroutes</td><td>10.2.0.0/24, 10.2.1.0/24</td></tr>
+            <tr><td>DNS push</td><td>10.1.0.1 (pfSense S1)</td></tr>
+            <tr><td>persist-tun</td><td>Activé</td></tr>
+            <tr><td>persist-key</td><td>Activé</td></tr>
+            <tr><td>verb</td><td>3 → Filebeat</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="font-family:var(--font-display);font-size:22px;margin:32px 0 16px;color:var(--blue-bright);">3.2 — pfSense : Règles Firewall</h3>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-head"><span class="card-icon">🚦</span><span class="card-label">pfSense S1 — Interface WAN</span></div>
+      <div class="tbl-wrap" style="margin:8px 0 0">
+        <table>
+          <thead><tr><th>Source</th><th>Dest.</th><th>Port</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td>Any</td><td>WAN self</td><td>UDP 1194</td><td><span class="badge badge-green">ALLOW</span></td></tr>
+            <tr><td>Admin IP</td><td>WAN self</td><td>TCP 22</td><td><span class="badge badge-green">ALLOW</span></td></tr>
+            <tr><td>Any</td><td>Any</td><td>Any</td><td><span class="badge badge-red">BLOCK+LOG</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="card-icon">🚦</span><span class="card-label">pfSense S2 — Interface WAN</span></div>
+      <div class="tbl-wrap" style="margin:8px 0 0">
+        <table>
+          <thead><tr><th>Source</th><th>Dest.</th><th>Port</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td>Any (GeoIP FR)</td><td>Bastion NAT</td><td>TCP 2222</td><td><span class="badge badge-green">ALLOW+LOG</span></td></tr>
+            <tr><td>Any</td><td>WAN self</td><td>UDP 1194</td><td><span class="badge badge-green">ALLOW</span></td></tr>
+            <tr><td>Any</td><td>Any</td><td>Any</td><td><span class="badge badge-red">BLOCK+LOG</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="card-icon">🔒</span><span class="card-label">pfSense S1 — Interface LAN</span></div>
+      <div class="tbl-wrap" style="margin:8px 0 0">
+        <table>
+          <thead><tr><th>Source</th><th>Dest.</th><th>Port</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td>LAN S1</td><td>NetBox</td><td>TCP 8080</td><td><span class="badge badge-green">ALLOW</span></td></tr>
+            <tr><td>LAN S1</td><td>Kibana</td><td>TCP 5601</td><td><span class="badge badge-green">ALLOW</span></td></tr>
+            <tr><td>Filebeat S2</td><td>ES S1</td><td>TCP 5044</td><td><span class="badge badge-green">ALLOW</span></td></tr>
+            <tr><td>LAN S1</td><td>LAN S2 (VPN)</td><td>Any</td><td><span class="badge badge-green">ALLOW</span></td></tr>
+            <tr><td>Any</td><td>Any</td><td>Any</td><td><span class="badge badge-red">BLOCK</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="card-icon">🔒</span><span class="card-label">pfSense S2 — LAN + DMZ</span></div>
+      <div class="tbl-wrap" style="margin:8px 0 0">
+        <table>
+          <thead><tr><th>Source</th><th>Dest.</th><th>Port</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td>DMZ Bastion</td><td>LAN S2</td><td>TCP 22</td><td><span class="badge badge-green">ALLOW</span></td></tr>
+            <tr><td>DMZ Bastion</td><td>LAN S1 (VPN)</td><td>TCP 22</td><td><span class="badge badge-green">ALLOW</span></td></tr>
+            <tr><td>LAN S2</td><td>Web (local)</td><td>TCP 80/443</td><td><span class="badge badge-green">ALLOW</span></td></tr>
+            <tr><td>Web S2</td><td>Internet</td><td>Any</td><td><span class="badge badge-red">BLOCK</span></td></tr>
+            <tr><td>DMZ</td><td>LAN S1</td><td>Any</td><td><span class="badge badge-red">BLOCK</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="font-family:var(--font-display);font-size:22px;margin:32px 0 16px;color:var(--blue-bright);">3.3 — Bastion SSH : Hardening Complet</h3>
+  <div class="code">
+    <pre><span class="cm"># /etc/ssh/sshd_config — Bastion SSH durci</span>
+<span class="ck">Port</span>                    <span class="cv">2222</span>          <span class="cm"># Port non-standard → réduit le bruit des scanners</span>
+<span class="ck">AddressFamily</span>           <span class="cv">inet</span>          <span class="cm"># IPv4 uniquement</span>
+<span class="ck">PermitRootLogin</span>         <span class="cv">no</span>            <span class="cm"># Jamais de root direct via SSH</span>
+<span class="ck">PasswordAuthentication</span> <span class="cv">no</span>            <span class="cm"># Clés uniquement — élimine le brute-force</span>
+<span class="ck">PubkeyAuthentication</span>   <span class="cv">yes</span>           <span class="cm"># RSA-4096 ou Ed25519</span>
+<span class="ck">AllowUsers</span>             <span class="cv">bastionuser</span>   <span class="cm"># Whitelist explicite</span>
+<span class="ck">AllowTcpForwarding</span>     <span class="cv">no</span>            <span class="cm"># Pas de proxy général — ProxyJump uniquement</span>
+<span class="ck">X11Forwarding</span>          <span class="cv">no</span>            <span class="cm"># Pas d'affichage graphique</span>
+<span class="ck">MaxAuthTries</span>           <span class="cv">3</span>             <span class="cm"># Coupe après 3 échecs</span>
+<span class="ck">LoginGraceTime</span>         <span class="cv">30</span>            <span class="cm"># 30s max pour s'authentifier</span>
+<span class="ck">LogLevel</span>               <span class="cv">VERBOSE</span>       <span class="cm"># Tout logger → Filebeat → Elasticsearch</span>
+<span class="ck">Banner</span>                 <span class="cv">/etc/ssh/banner</span>   <span class="cm"># Mention légale obligatoire</span>
+<span class="ck">ClientAliveInterval</span>    <span class="cv">300</span>           <span class="cm"># Déconnexion après 5min d'inactivité</span>
+<span class="ck">ClientAliveCountMax</span>    <span class="cv">2</span>
+
+<span class="cm"># Utilisation : ssh -J bastionuser@IP:2222 adminuser@10.2.0.10</span></pre>
+  </div>
+
+  <h3 style="font-family:var(--font-display);font-size:22px;margin:32px 0 16px;color:var(--blue-bright);">3.4 — DNS Forwarding Cross-Site</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Zone DNS</th><th>Authoritative</th><th>Forwardé depuis</th><th>Exemples de résolution</th></tr></thead>
+      <tbody>
+        <tr><td>site1.local</td><td>Unbound pfSense S1</td><td>pfSense S2 → S1 (via VPN)</td><td>netbox.site1.local → 10.1.0.10</td></tr>
+        <tr><td>site2.local</td><td>Unbound pfSense S2</td><td>pfSense S1 → S2 (via VPN)</td><td>bastion.site2.local → 10.2.1.10</td></tr>
+        <tr><td>. (root)</td><td>DNS publics 1.1.1.1</td><td>Les deux pfSense</td><td>Toute résolution Internet</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="font-family:var(--font-display);font-size:22px;margin:32px 0 16px;color:var(--blue-bright);">3.5 — ELK Stack : Configuration ILM</h3>
+  <div class="grid-3">
+    <div class="card" style="border-color:rgba(52,211,153,0.3)">
+      <div class="card-head"><span class="card-icon">🔥</span><span class="card-label">Phase HOT</span></div>
+      <p><strong>0 → 7 jours</strong></p>
+      <p>Indexation active. Accès fréquent. Primaire + 0 replicas (single-node). Index en écriture sur SSD.</p>
+    </div>
+    <div class="card" style="border-color:rgba(251,191,36,0.3)">
+      <div class="card-head"><span class="card-icon">🌡️</span><span class="card-label">Phase WARM</span></div>
+      <p><strong>7 → 30 jours</strong></p>
+      <p>Lecture seule. Force merge (1 segment). Compression activée. Idéal pour investigation forensic.</p>
+    </div>
+    <div class="card" style="border-color:rgba(248,113,113,0.3)">
+      <div class="card-head"><span class="card-icon">🗑️</span><span class="card-label">Phase DELETE</span></div>
+      <p><strong>> 30 jours</strong></p>
+      <p>Suppression automatique. Évite la saturation disque. Durée configurable par index (pfsense-*, filebeat-*).</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════════════════
+     04 — TECHNOLOGIES EN PROFONDEUR
+════════════════════════════════════════════════════════ -->
+<section id="technologies">
+  <div class="sec-header">
+    <span class="sec-num">// 04 · Analyse Approfondie des Technologies</span>
+    <h2 class="sec-title">Comprendre chaque<br>composant</h2>
+    <p class="sec-desc">Cette section détaille les mécanismes internes de chaque technologie : comment elle fonctionne réellement, pourquoi elle a été conçue ainsi, et ce qu'elle apporte concrètement dans notre contexte. Une compréhension qui va au-delà de la documentation de surface.</p>
+  </div>
+
+  <!-- PROXMOX -->
+  <div class="tech-card">
+    <div class="tech-card-header">
+      <div class="tech-emoji">🖥️</div>
+      <div>
+        <span class="tech-badge" style="background:rgba(251,191,36,0.1);color:var(--amber);border:1px solid rgba(251,191,36,0.2);">Hyperviseur · Type 1 · Bare-Metal</span>
+        <h2>Proxmox VE — L'hyperviseur bare-metal</h2>
+        <p class="tech-subtitle">La plateforme qui héberge toutes nos machines virtuelles directement sur le matériel</p>
+      </div>
+    </div>
+    <div class="tech-body">
+      <div class="tech-section">
+        <div class="analogy">
+          <div class="analogy-label">💡 Analogie fondatrice</div>
+          <p>Un immeuble vide représente le matériel physique. Sans hyperviseur, on ne peut y installer qu'un seul locataire (un seul OS). Proxmox est l'architecte qui divise cet espace en appartements totalement indépendants (les VMs). Chaque appartement a ses propres ressources, son propre OS, sa propre porte. Un locataire peut faire une fête toute la nuit sans déranger les voisins — et en cas d'incendie dans un appartement, les autres sont protégés par des cloisons pare-feu (isolation KVM).</p>
+        </div>
+      </div>
+      <div class="tech-section">
+        <div class="tech-section-title">Type 1 vs Type 2 — une distinction fondamentale</div>
+        <p>Un <strong>hyperviseur de Type 2</strong> (VirtualBox, VMware Workstation) s'installe comme un logiciel applicatif sur un OS hôte (Windows, Ubuntu). Les VMs y tournent avec deux niveaux d'abstraction, ce qui dégrade les performances et crée des dépendances.</p>
+        <p>Proxmox est un <strong>hyperviseur de Type 1 (bare-metal)</strong> : il s'installe directement sur le matériel, il EST le système d'exploitation de la machine. Il communique directement avec le CPU, la RAM, et les I/O via les pilotes. C'est la même catégorie que VMware ESXi. Résultat : les VMs obtiennent des performances quasi-natives, et l'isolation entre elles est garantie par le matériel lui-même (IOMMU, Intel VT-d).</p>
+      </div>
+      <div class="tech-section">
+        <div class="tech-section-title">KVM + LXC — deux moteurs complémentaires</div>
+        <ul class="blist">
+          <li><strong>KVM (Kernel-based Virtual Machine) :</strong> module intégré au noyau Linux qui exploite les instructions hardware Intel VT-x / AMD-V. Chaque VM KVM est un processus Linux isolé avec son propre espace mémoire. Nos VMs pfSense (FreeBSD) et Ubuntu utilisent KVM.</li>
+          <li><strong>LXC (Linux Containers) :</strong> virtualisation légère qui partage le noyau Linux de Proxmox. Les conteneurs LXC démarrent en moins d'une seconde et consomment 5-10x moins de RAM qu'une VM KVM complète. Utile pour des services Linux légers.</li>
+          <li><strong>API REST (port 8006) :</strong> chaque action de l'interface graphique est disponible via l'API. Le provider Terraform <code>bpg/proxmox</code> l'utilise pour créer, démarrer, stopper et détruire nos VMs depuis du code HCL versionné dans Git.</li>
+        </ul>
+      </div>
+      <div class="tech-section">
+        <div class="tech-section-title">Snapshots — notre police d'assurance opérationnelle</div>
+        <p>Avant chaque modification critique (mise à jour pfSense, reconfiguration firewall, changement de version ELK), on prend un snapshot : photo instantanée de l'état complet de la VM (disque + mémoire si nécessaire). En cas d'échec, retour en 10 secondes à l'état précédent. C'est particulièrement précieux pour pfSense où une règle mal configurée peut couper tout accès réseau.</p>
+        <p>La console Proxmox (accessible directement sur le réseau de management 192.168.x.x, jamais exposée au WAN) est notre <strong>accès hors-bande garanti</strong> : même si le réseau d'une VM est totalement coupé (kill switch activé), on peut toujours accéder à son terminal.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- OPENVPN -->
+  <div class="tech-card">
+    <div class="tech-card-header">
+      <div class="tech-emoji">🔐</div>
+      <div>
+        <span class="tech-badge" style="background:rgba(167,139,250,0.1);color:var(--purple);border:1px solid rgba(167,139,250,0.2);">VPN · PKI · AES-256 · Site-à-Site</span>
+        <h2>OpenVPN — Le tunnel chiffré inter-sites</h2>
+        <p class="tech-subtitle">Relie deux réseaux distants comme s'ils étaient dans le même bâtiment</p>
+      </div>
+    </div>
+    <div class="tech-body">
+      <div class="tech-section">
+        <div class="analogy">
+          <div class="analogy-label">💡 Analogie fondatrice</div>
+          <p>Deux banques dans deux villes doivent échanger des documents confidentiels. Option 1 : louer une ligne dédiée physique (coûteux, inflexible). Option 2 : envoyer les documents par courrier public dans une enveloppe scellée avec un cadenas dont seules les deux banques possèdent la clé. Le VPN, c'est cette enveloppe. Même si quelqu'un intercepte le colis en transit, il voit un charabia illisible. Et ici, les deux banques vérifient mutuellement leur identité avant d'ouvrir quoi que ce soit — c'est l'authentification PKI.</p>
+        </div>
+      </div>
+      <div class="tech-section">
+        <div class="tech-section-title">VPN site-à-site vs VPN utilisateur — une distinction importante</div>
+        <p>Un VPN grand public (NordVPN, ProtonVPN) connecte <strong>un individu</strong> à un serveur distant pour masquer son IP. Notre usage est fondamentalement différent : c'est un <strong>VPN site-à-site (LAN-to-LAN)</strong>. Deux réseaux entiers (10.1.0.0/24 et 10.2.0.0/24) sont reliés <em>en permanence et automatiquement</em>. Une VM de S1 peut joindre une VM de S2 comme si elles étaient sur le même switch physique, sans aucune configuration VPN côté utilisateur.</p>
+      </div>
+      <div class="tech-section">
+        <div class="tech-section-title">La PKI — comment l'authentification certificat fonctionne</div>
+        <p>OpenVPN ne se contente pas d'un mot de passe. Il utilise une <strong>PKI (Public Key Infrastructure)</strong> basée sur des certificats X.509, identique à HTTPS.</p>
+        <ul class="blist">
+          <li><strong>CA (Certificate Authority) interne :</strong> pfSense S1 génère une CA racine. C'est elle qui "signe" les certificats des deux sites, affirmant leur légitimité. Un tiers ne peut pas créer un certificat valide sans la clé privée de cette CA.</li>
+          <li><strong>Certificat site2.crt :</strong> S2 possède un certificat signé par la CA de S1. Lors de la connexion, S1 vérifie la signature — authentification mutuelle garantie.</li>
+          <li><strong>TLS Auth Key (ta.key) :</strong> couche supplémentaire. Cette clé pré-partagée filtre les paquets UDP dès leur arrivée sur le port 1194, avant même que le handshake TLS ne commence. Protection efficace contre les scans de port et les DDoS sur l'endpoint VPN.</li>
+        </ul>
+      </div>
+      <div class="tech-section">
+        <div class="tech-section-title">AES-256-GCM — comprendre le chiffrement du tunnel</div>
+        <p>Un point que j'ai trouvé intéressant en approfondissant : OpenVPN utilise du chiffrement <strong>asymétrique</strong> (RSA 4096) uniquement pour le <em>handshake initial</em> (authentification des certificats, échange de clés). Une fois le tunnel établi, il passe à du chiffrement <strong>symétrique AES-256-GCM</strong> pour le flux de données.</p>
+        <p>Cette distinction est fondamentale : le chiffrement asymétrique est mathématiquement coûteux (centaines de ms pour un handshake) mais permet l'échange de clés sans secret partagé préalable. AES-256-GCM est des milliers de fois plus rapide et est accéléré matériellement par les instructions <strong>AES-NI</strong> présentes dans tous les CPU modernes. GCM (Galois/Counter Mode) ajoute une authentification du message : toute altération d'un paquet en transit est immédiatement détectée.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PFSENSE -->
+  <div class="tech-card">
+    <div class="tech-card-header">
+      <div class="tech-emoji">🛡️</div>
+      <div>
+        <span class="tech-badge" style="background:rgba(52,211,153,0.1);color:var(--green);border:1px solid rgba(52,211,153,0.2);">FreeBSD · pf · Stateful · Deny-by-default</span>
+        <h2>pfSense — Le gardien de chaque périmètre</h2>
+        <p class="tech-subtitle">Filtre, route et inspecte tout le trafic entrant et sortant de chaque site</p>
+      </div>
+    </div>
+    <div class="tech-body">
+      <div class="tech-section">
+        <div class="analogy">
+          <div class="analogy-label">💡 Analogie fondatrice</div>
+          <p>Un vigile à l'entrée d'un bâtiment sécurisé. Il a une liste précise : qui peut entrer (règles ALLOW), qui est banni (règles BLOCK), et il note chaque tentative de rentrer sans invitation (logs vers ELK). Sa politique par défaut est "Accès refusé à tous sauf autorisation explicite" — c'est le principe deny-by-default. Contrairement à une box Internet grand public qui laisse presque tout passer sortant, pfSense exige d'autoriser explicitement chaque flux.</p>
+        </div>
+      </div>
+      <div class="tech-section">
+        <div class="tech-section-title">Firewall stateful — bien plus qu'un filtrage de ports</div>
+        <p>Un firewall <strong>stateless</strong> regarde chaque paquet IP isolément : source, destination, port, protocole. Il ne sait pas si un paquet de retour appartient à une session légitime ou à une connexion entrante illégitime.</p>
+        <p>pfSense est <strong>stateful</strong> : il maintient une table de connexions actives. Quand une VM interne initie une connexion TCP (ex: mise à jour Ubuntu vers Internet), pfSense enregistre cet état. Les paquets de retour sont automatiquement autorisés car ils correspondent à une session initiée de l'intérieur. Une connexion initiée de l'extérieur sans règle ALLOW explicite est bloquée, même si elle utilise un port "autorisé" — car elle n'est pas dans la table d'état.</p>
+      </div>
+      <div class="tech-section">
+        <div class="tech-section-title">Ce que j'ai découvert : pfSense est basé sur FreeBSD/pf</div>
+        <p>Un détail technique que j'ai trouvé en approfondissant le sujet : pfSense est basé sur <strong>FreeBSD</strong>, pas sur Linux. Il utilise <strong>pf</strong> (Packet Filter), le moteur de filtrage développé originellement pour OpenBSD — d'où le nom "pfSense". La différence architecturale de la pile réseau FreeBSD par rapport à Linux est réelle : FreeBSD est historiquement reconnu pour ses performances réseau et sa stabilité pour les applications de routage/filtrage.</p>
+        <p>Pour l'automatisation, pfSense ne dispose pas d'une API REST native dans la version Community Edition. Nous utilisons <strong>fauxAPI</strong> (un wrapper HTTP non officiel mais bien établi) via des playbooks Ansible pour configurer les règles firewall et les interfaces de façon reproductible.</p>
+      </div>
+      <div class="tech-section">
+        <div class="tech-section-title">Le rôle DNS d'Unbound — résolution interne + forwarding</div>
+        <p>pfSense intègre <strong>Unbound</strong>, un résolveur DNS récursif validant (DNSSEC). Dans notre architecture, il remplit deux rôles : résoudre les noms <code>*.site1.local</code> localement (sans aller sur Internet), et forwarder les requêtes <code>*.site2.local</code> vers pfSense S2 <em>via le tunnel VPN</em>. C'est ce qui permet à NetBox (S1) de contacter <code>bastion.site2.local</code> par nom, et qui offre une couche d'abstraction importante pour les migrations futures d'IPs.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- NETBOX -->
+  <div class="tech-card">
+    <div class="tech-card-header">
+      <div class="tech-emoji">📋</div>
+      <div>
+        <span class="tech-badge" style="background:rgba(251,191,36,0.1);color:var(--amber);border:1px solid rgba(251,191,36,0.2);">IPAM · DCIM · Source of Truth · API REST</span>
+        <h2>NetBox — La mémoire vivante de l'infrastructure</h2>
+        <p class="tech-subtitle">Qui est où, sur quelle IP, dans quel état — toujours à jour automatiquement</p>
+      </div>
+    </div>
+    <div class="tech-body">
+      <div class="tech-section">
+        <div class="analogy">
+          <div class="analogy-label">💡 Analogie fondatrice</div>
+          <p>Un hôtel sans registre central : personne ne sait quelle chambre est libre, deux clients reçoivent la même clé (conflit d'IP), une chambre rénovée reste inconnue des réceptionnistes (VM créée non documentée). NetBox est ce registre central qui sait à tout moment : quelle "chambre" (adresse IP) est attribuée à quel "client" (VM/service), quelles chambres sont libres, et qui gère quoi. La différence avec un simple tableau Excel : NetBox se met à jour automatiquement grâce à son API.</p>
+        </div>
+      </div>
+      <div class="tech-section">
+        <div class="tech-section-title">IPAM vs DCIM — deux dimensions complémentaires</div>
+        <ul class="blist">
+          <li><strong>IPAM (IP Address Management) :</strong> gestion de l'espace d'adressage IP. Préfixes (10.1.0.0/24), IPs individuelles avec statut (active, réservée, dépréciée), VLANs, VRFs. NetBox détecte les conflits d'IP et offre une vue complète de l'utilisation de l'espace adresse. Dans notre infra, le tunnel OpenVPN est lui-même modélisé comme un objet Tunnel dans NetBox.</li>
+          <li><strong>DCIM (Data Center Infrastructure Management) :</strong> modélisation des équipements physiques et virtuels. Nos deux nodes Proxmox sont des "Devices", les 6 VMs sont des "Virtual Machines" avec leurs interfaces, leurs IPs, et leurs relations. On peut répondre à "quelle VM tourne sur quel node Proxmox" directement dans NetBox.</li>
+        </ul>
+      </div>
+      <div class="tech-section">
+        <div class="tech-section-title">pynetbox — l'automatisation en pratique</div>
+        <p>La vraie valeur de NetBox réside dans son <strong>API REST complète et bien conçue</strong>. Chaque objet est accessible via des endpoints HTTP standardisés avec authentification par token.</p>
+        <p>Notre script Python avec <strong>pynetbox</strong> (bibliothèque officielle) tourne toutes les 15 minutes via cron : 1) interroge l'API Proxmox pour lister les VMs actives et leurs adresses IP obtenues par DHCP ou configuration statique, 2) compare avec l'état actuel dans NetBox, 3) crée les nouveaux objets, met à jour les IPs modifiées, marque comme "inactive" les VMs arrêtées. Le tout sans aucune intervention manuelle — NetBox est toujours le reflet exact de l'infrastructure réelle.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ELK -->
+  <div class="tech-card">
+    <div class="tech-card-header">
+      <div class="tech-emoji">📊</div>
+      <div>
+        <span class="tech-badge" style="background:rgba(34,211,238,0.1);color:var(--cyan);border:1px solid rgba(34,211,238,0.2);">Logs · Indexation · Forensic · Kibana Dashboards</span>
+        <h2>ELK Stack — Les yeux de l'infrastructure</h2>
+        <p class="tech-subtitle">Centralise, indexe et visualise tous les événements de tous les composants</p>
+      </div>
+    </div>
+    <div class="tech-body">
+      <div class="tech-section">
+        <div class="analogy">
+          <div class="analogy-label">💡 Analogie fondatrice</div>
+          <p>Un réseau sans observabilité, c'est un avion avec les instruments de bord éteints. On vole peut-être en ligne droite — mais si un moteur montre des signes de défaillance, si une tentative d'intrusion commence silencieusement, si le tunnel VPN se reconnecte toutes les 5 minutes (signe d'instabilité) — on ne le sait qu'au crash. ELK centralise tous les "relevés de capteurs" en temps réel, et Kibana les affiche sur un tableau de bord qui permet d'agir avant le problème.</p>
+        </div>
+      </div>
+      <div class="tech-section">
+        <div class="tech-section-title">L'indexation inversée — pourquoi Elasticsearch est si rapide</div>
+        <p>Elasticsearch n'est pas une base de données relationnelle. C'est un moteur de recherche basé sur Apache Lucene qui utilise l'<strong>indexation inversée</strong>. Une base de données classique stocke "document A contient les mots X, Y, Z". Lucene stocke l'inverse : "le mot X apparaît dans les documents A, C, F". Résultat : une recherche sur un mot-clé dans des milliards de logs prend quelques <strong>millisecondes</strong>, pas des minutes. C'est ce qui permet à Kibana de répondre instantanément à "montre-moi toutes les tentatives de connexion SSH échouées de la dernière heure depuis des IPs hors France".</p>
+      </div>
+      <div class="tech-section">
+        <div class="tech-section-title">Ce que j'ai compris sur les logs immuables</div>
+        <p>En cherchant des retours d'expérience sur des incidents réels, j'ai découvert un concept critique : un attaquant sophistiqué qui compromet une VM efface systématiquement ses traces dans les logs <em>locaux</em> de la machine. Si ces logs ont déjà été envoyés vers Elasticsearch (S1) via Filebeat, <strong>les traces sont préservées même après la compromission de la VM source (S2)</strong>. C'est ce qu'on appelle les "logs immuables" dans la terminologie sécurité — et c'est une raison de sécurité directe pour la centralisation, pas seulement du confort opérationnel.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TERRAFORM + ANSIBLE -->
+  <div class="tech-card">
+    <div class="tech-card-header">
+      <div class="tech-emoji">⚙️</div>
+      <div>
+        <span class="tech-badge" style="background:rgba(79,142,247,0.1);color:var(--blue-bright);border:1px solid rgba(79,142,247,0.2);">IaC · Déclaratif · Idempotent · GitOps</span>
+        <h2>Terraform + Ansible — L'infrastructure comme du code</h2>
+        <p class="tech-subtitle">Provisionning et configuration reproductibles, versionnés, automatisés</p>
+      </div>
+    </div>
+    <div class="tech-body">
+      <div class="tech-section">
+        <div class="analogy">
+          <div class="analogy-label">💡 Analogie fondatrice</div>
+          <p>Sans IaC, reconstruire une infrastructure après un désastre ressemble à un chef cuisinier qui recrée un plat complexe de mémoire, sans recette — chaque tentative sera différente, certains ingrédients seront oubliés. Terraform, c'est la recette de construction (créer le plan de travail, les équipements). Ansible, c'est la recette de préparation (configurer chaque étape, dans le bon ordre, avec les bons paramètres). Ensemble, n'importe qui peut reproduire le plat identiquement — même 6 mois après, même dans un environnement différent.</p>
+        </div>
+      </div>
+      <div class="tech-section">
+        <div class="tech-section-title">Terraform — l'approche déclarative et le State</div>
+        <p>Terraform utilise <strong>HCL (HashiCorp Configuration Language)</strong>, un langage déclaratif : on décrit <em>ce qu'on veut</em> (l'état final désiré), pas <em>comment l'obtenir</em> (les étapes impératives). On écrit "une VM Ubuntu 22.04 avec 2 vCPU, 2 GB RAM, IP 10.1.0.10" et Terraform fait les appels API nécessaires.</p>
+        <p>Le <strong>state file</strong> est le pilier du fonctionnement de Terraform : il enregistre l'état connu de l'infrastructure. À chaque <code>terraform plan</code>, Terraform calcule le <em>diff</em> entre le code (désiré), le state (connu), et l'API Proxmox (réel). Il n'applique que les changements nécessaires. C'est ce qu'on appelle l'<strong>idempotence</strong> : appliquer 10 fois le même code produit le même résultat que l'appliquer une seule fois.</p>
+      </div>
+      <div class="tech-section">
+        <div class="tech-section-title">Ansible — configuration agentless et "Cattle not Pets"</div>
+        <p>Ansible est <strong>agentless</strong> : il se connecte aux VMs via SSH sans installer aucun logiciel côté cible. Il exécute des tâches YAML via des modules Python. Un playbook Ansible est lisible par n'importe qui, même sans connaissance d'Ansible — c'est sa force pour la documentation et la collaboration.</p>
+        <p>En cherchant les retours d'expérience sur les infrastructures non-automatisées, j'ai trouvé le concept de <strong>"snowflake server"</strong> : un serveur configuré manuellement, que personne n'ose toucher car personne ne sait exactement ce qui y est installé et pourquoi. L'IaC transforme chaque composant en "cattle rather than pets" — une instance peut être détruite et recréée identiquement à tout moment depuis le code Git, sans crainte de perte de configuration.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="chips" style="margin-top: 24px;">
+    <span class="chip">KVM Type-1</span>
+    <span class="chip">AES-256-GCM</span>
+    <span class="chip">PKI X.509</span>
+    <span class="chip">Stateful inspection</span>
+    <span class="chip">Deny-by-default</span>
+    <span class="chip">IPAM source of truth</span>
+    <span class="chip">Indexation inversée</span>
+    <span class="chip">IaC déclaratif</span>
+    <span class="chip">GitOps</span>
+    <span class="chip">Logs immuables</span>
+    <span class="chip">Blast radius DMZ</span>
+    <span class="chip">Snowflake server</span>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════════════════
+     05 — PLAN DE DÉVELOPPEMENT DÉTAILLÉ
+════════════════════════════════════════════════════════ -->
+<section id="devplan">
+  <div class="sec-header">
+    <span class="sec-num">// 05 · Plan de Développement</span>
+    <h2 class="sec-title">Plan de développement<br>détaillé</h2>
+    <p class="sec-desc">Méthodologie, phases, sprints, critères de validation et stratégie de tests. Ce plan constitue la feuille de route technique du projet, du bootstrap initial jusqu'à la livraison finale du Keynote.</p>
+  </div>
+
+  <!-- MÉTHODOLOGIE -->
+  <h3 style="font-family:var(--font-display);font-size:24px;margin-bottom:20px;color:var(--blue-bright);">5.1 — Méthodologie</h3>
+  <div class="grid-2">
+    <div class="card span-2">
+      <div class="card-head"><span class="card-icon">🔄</span><span class="card-label">Approche Agile adaptée — Scrum allégé</span></div>
+      <p>Le projet adopte une méthodologie <strong>Scrum allégée</strong> adaptée au contexte scolaire (équipe réduite, jalons imposés). Les sprints de 2 semaines correspondent aux <em>follow-ups</em> du sujet. Chaque sprint se termine par un incrément livrable et démontrable — pas de "travail en cours non intégré" à la fin d'un sprint.</p>
+      <p>Les artefacts Scrum retenus : <strong>Product Backlog</strong> (liste de toutes les user stories et tâches techniques), <strong>Sprint Backlog</strong> (sous-ensemble engagé pour le sprint), <strong>Burndown chart</strong> informel sur le tableau GitOps, et <strong>Sprint Review</strong> avec les instructeurs lors des follow-ups.</p>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="card-icon">✅</span><span class="card-label">Définition of Done (DoD)</span></div>
+      <p>Un ticket est considéré "Done" uniquement si :</p>
+      <ul class="blist">
+        <li>Le service est <strong>déployé et opérationnel</strong></li>
+        <li>La configuration est <strong>décrite en IaC</strong> (Terraform ou Ansible)</li>
+        <li>Le code est <strong>commité dans Git</strong> avec un message conventionnel</li>
+        <li>Un <strong>test fonctionnel</strong> basique est documenté</li>
+        <li>La <strong>documentation</strong> (runbook ou README) est mise à jour</li>
+        <li>Les <strong>logs</strong> du composant remontent dans Elasticsearch</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="card-icon">📁</span><span class="card-label">Structure GitOps</span></div>
+      <ul class="blist">
+        <li><strong>cia-infra/terraform/</strong> — modules Proxmox, network</li>
+        <li><strong>cia-infra/ansible/</strong> — playbooks, rôles, inventaire</li>
+        <li><strong>cia-infra/docs/</strong> — runbooks, diagrammes, changelog</li>
+        <li><strong>cia-infra/scripts/</strong> — pynetbox, kill-switch, health-check</li>
+        <li><strong>cia-infra/.github/</strong> — CI workflows (lint, validate)</li>
+        <li><strong>cia-infra/secrets/</strong> — SOPS chiffrés (jamais en clair)</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- GANTT -->
+  <h3 style="font-family:var(--font-display);font-size:24px;margin:40px 0 20px;color:var(--blue-bright);">5.2 — Gantt — Vue Macro (10 semaines)</h3>
+
+  <div class="ascii-wrap">
+    <pre>
+<span class="ac">PHASE / COMPOSANT          S1   S2   S3   S4   S5   S6   S7   S8   S9   S10</span>
+<span class="am" style="color:var(--border-bright)">───────────────────────────────────────────────────────────────────────────────</span>
+<span style="color:var(--amber)">P0 — Bootstrap</span>
+  Setup Git + CI           <span style="color:var(--amber)">████</span>
+  Diagrammes + archi       <span style="color:var(--amber)">████</span>
+  Backlog initial          <span style="color:var(--amber)">████</span>
+
+<span style="color:var(--blue-bright)">P1 — Réseau Core</span>
+  Proxmox Nodes (2x)            <span style="color:var(--blue-bright)">████████</span>
+  VMs via Terraform              <span style="color:var(--blue-bright)">     ████</span>
+  pfSense S1 + S2                      <span style="color:var(--blue-bright)">████████</span>
+  OpenVPN site-à-site                  <span style="color:var(--blue-bright)">     ████</span>
+  Règles Firewall + DNS                <span style="color:var(--blue-bright)">     ████</span>
+
+<span style="color:var(--purple)">P2 — Services Core</span>
+  NetBox (Docker Compose)                    <span style="color:var(--purple)">████████</span>
+  ELK Stack (Docker Compose)                 <span style="color:var(--purple)">████████</span>
+  Filebeat agents (Ansible)                  <span style="color:var(--purple)">     ████</span>
+  Bastion SSH (hardening)                    <span style="color:var(--purple)">     ████</span>
+  Site Web interne NGINX                     <span style="color:var(--purple)">         ████</span>
+
+<span style="color:var(--green)">P3 — Automatisation IaC</span>
+  Script pynetbox (sync)                               <span style="color:var(--green)">████████</span>
+  Ansible roles complets                               <span style="color:var(--green)">████████</span>
+  Dashboards Kibana                                          <span style="color:var(--green)">████</span>
+  SOPS / Ansible Vault                                 <span style="color:var(--green)">████</span>
+
+<span style="color:var(--red)">P4 — Sécurité + Tests</span>
+  Kill switch tests                                              <span style="color:var(--red)">████████</span>
+  Hardening global audit                                         <span style="color:var(--red)">████</span>
+  fail2ban + GeoIP                                               <span style="color:var(--red)">████</span>
+  Tests end-to-end                                               <span style="color:var(--red)">     ████</span>
+
+<span style="color:var(--cyan)">P5 — Documentation + Keynote</span>
+  DRP + Runbooks                                                       <span style="color:var(--cyan)">████████</span>
+  Rapport final + screenshots                                          <span style="color:var(--cyan)">     ████</span>
+  Préparation démo keynote                                             <span style="color:var(--cyan)">     ████</span>
+<span class="am" style="color:var(--border-bright)">───────────────────────────────────────────────────────────────────────────────</span>
+<span style="color:var(--text-muted)">Jalons : ▲S1=Follow-up1  ▲S3=Follow-up2  ▲S5=Follow-up3(Beta)  ▲S10=Keynote</span>
+    </pre>
+  </div>
+
+  <!-- MILESTONES -->
+  <h3 style="font-family:var(--font-display);font-size:24px;margin:40px 0 20px;color:var(--blue-bright);">5.3 — Jalons et Livrables par Follow-up</h3>
+
+  <div class="milestones">
+    <div class="milestone">
+      <div class="ms-left">
+        <div class="ms-circle" style="background:rgba(251,191,36,0.15);border-color:var(--amber);color:var(--amber);">F1</div>
+        <div class="ms-line"></div>
+      </div>
+      <div class="ms-right">
+        <div class="ms-week">Semaine 1 · Follow-up 1 — Scoping</div>
+        <div class="ms-title">Bootstrap & Architecture</div>
+        <div class="ms-desc">Exploration technologique initiale, diagramme d'architecture HLD validé, repository GitOps configuré avec les accès instructeurs, backlog complet (tickets priorisés), Gantt détaillé. Aucun composant infra déployé à ce stade — la valeur est dans la rigueur de la planification.</div>
+        <div class="ms-deliverables">
+          <span class="ms-del">Repo Git + CI skeleton</span>
+          <span class="ms-del">Diagramme HLD</span>
+          <span class="ms-del">Backlog complet</span>
+          <span class="ms-del">Gantt 10 semaines</span>
+          <span class="ms-del">Plan d'adressage IP</span>
+        </div>
+      </div>
+    </div>
+    <div class="milestone">
+      <div class="ms-left">
+        <div class="ms-circle" style="background:rgba(79,142,247,0.15);border-color:var(--blue);color:var(--blue-bright);">F2</div>
+        <div class="ms-line"></div>
+      </div>
+      <div class="ms-right">
+        <div class="ms-week">Semaine 3 · Follow-up 2 — Premiers composants</div>
+        <div class="ms-title">Infrastructure Réseau Opérationnelle</div>
+        <div class="ms-desc">Les deux nodes Proxmox sont opérationnels, les 6 VMs sont créées via Terraform. pfSense S1 et S2 sont configurés. Le tunnel OpenVPN site-à-site est établi et stable — test de ping cross-site réussi. Les règles firewall de base sont en place. NetBox est déployé et accessible sur le LAN S1.</div>
+        <div class="ms-deliverables">
+          <span class="ms-del">Tunnel VPN opérationnel</span>
+          <span class="ms-del">Terraform VMs OK</span>
+          <span class="ms-del">pfSense S1 + S2</span>
+          <span class="ms-del">NetBox déployé</span>
+          <span class="ms-del">DNS cross-site</span>
+        </div>
+      </div>
+    </div>
+    <div class="milestone">
+      <div class="ms-left">
+        <div class="ms-circle" style="background:rgba(167,139,250,0.15);border-color:var(--purple);color:var(--purple);">F3</div>
+        <div class="ms-line"></div>
+      </div>
+      <div class="ms-right">
+        <div class="ms-week">Semaine 5 · Follow-up 3 — Beta</div>
+        <div class="ms-title">Stack Applicative Beta + Automatisation</div>
+        <div class="ms-desc">ELK Stack opérationnel sur S1, Filebeat agents installés et envoyant des logs depuis toutes les VMs. Bastion SSH configuré et hardenisé. Site web interne NGINX accessible uniquement depuis le LAN. Script pynetbox synchronise NetBox automatiquement. Ansible roles complets pour tous les services.</div>
+        <div class="ms-deliverables">
+          <span class="ms-del">ELK + Kibana dashboards</span>
+          <span class="ms-del">Filebeat tous sites</span>
+          <span class="ms-del">Bastion SSH durci</span>
+          <span class="ms-del">Web interne NGINX</span>
+          <span class="ms-del">pynetbox auto-sync</span>
+          <span class="ms-del">Ansible roles complets</span>
+        </div>
+      </div>
+    </div>
+    <div class="milestone">
+      <div class="ms-left">
+        <div class="ms-circle" style="background:rgba(52,211,153,0.15);border-color:var(--green);color:var(--green);">KN</div>
+      </div>
+      <div class="ms-right">
+        <div class="ms-week">Semaine 10 · Keynote — Livraison Finale</div>
+        <div class="ms-title">Infrastructure Production-Ready</div>
+        <div class="ms-desc">Infra complète, sécurisée et documentée. Kill switch testé et documenté. DRP (Disaster Recovery Plan) rédigé avec tests effectués. Rapport technique final avec screenshots. Tous les secrets chiffrés (SOPS/Vault). Diagramme final mis à jour. Démo en direct de bout en bout : provisionnement d'une VM → apparition dans NetBox → logs dans Kibana → accès via Bastion.</div>
+        <div class="ms-deliverables">
+          <span class="ms-del">DRP + Runbooks</span>
+          <span class="ms-del">Kill switch testé</span>
+          <span class="ms-del">Rapport final</span>
+          <span class="ms-del">Diagramme final</span>
+          <span class="ms-del">Secrets chiffrés</span>
+          <span class="ms-del">Démo live</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SPRINTS DÉTAILLÉS -->
+  <h3 style="font-family:var(--font-display);font-size:24px;margin:40px 0 20px;color:var(--blue-bright);">5.4 — Sprints Détaillés</h3>
+
+  <div class="sprint">
+    <div class="sprint-header">
+      <div class="sprint-title">🚀 Sprint 0 — Bootstrap & Fondations</div>
+      <div class="sprint-meta">
+        <span class="sprint-dur">Semaine 1</span>
+        <span class="badge badge-amber">PLANNING</span>
+      </div>
+    </div>
+    <div class="sprint-body">
+      <div class="sprint-goal">Objectif : Zéro ambiguïté architecturale, infrastructure de développement prête, équipe alignée sur le plan.</div>
+      <div class="ticket-grid">
+        <div class="ticket"><span class="ticket-prio p0">P0</span><span class="ticket-id">B-01</span><span class="ticket-text">Créer le repository Git avec structure de dossiers (terraform/, ansible/, docs/, scripts/)</span></div>
+        <div class="ticket"><span class="ticket-prio p0">P0</span><span class="ticket-id">B-02</span><span class="ticket-text">Configurer la CI GitHub Actions : linter Terraform (tflint), linter Ansible (ansible-lint)</span></div>
+        <div class="ticket"><span class="ticket-prio p0">P0</span><span class="ticket-id">B-03</span><span class="ticket-text">Finaliser le diagramme HLD (draw.io + export PNG) et le commiter dans docs/</span></div>
+        <div class="ticket"><span class="ticket-prio p0">P0</span><span class="ticket-id">B-04</span><span class="ticket-text">Rédiger le plan d'adressage IP complet dans NetBox (structure, pas encore déployé)</span></div>
+        <div class="ticket"><span class="ticket-prio p1">P1</span><span class="ticket-id">B-05</span><span class="ticket-text">Créer le backlog complet dans GitHub Issues avec labels (epic, priority, sprint)</span></div>
+        <div class="ticket"><span class="ticket-prio p1">P1</span><span class="ticket-id">B-06</span><span class="ticket-text">Configurer SOPS + clé de chiffrement pour la gestion des secrets Git</span></div>
+        <div class="ticket"><span class="ticket-prio p2">P2</span><span class="ticket-id">B-07</span><span class="ticket-text">Documenter les conventions de nommage (VMs, IPs, certificats, DNS zones)</span></div>
+        <div class="ticket"><span class="ticket-prio p2">P2</span><span class="ticket-id">B-08</span><span class="ticket-text">Configurer l'environnement de dev local (vagrant/multipass pour tests Ansible)</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sprint">
+    <div class="sprint-header">
+      <div class="sprint-title">🖥️ Sprint 1 — Proxmox & Terraform</div>
+      <div class="sprint-meta">
+        <span class="sprint-dur">Semaines 1-2</span>
+        <span class="badge badge-blue">INFRA</span>
+      </div>
+    </div>
+    <div class="sprint-body">
+      <div class="sprint-goal">Objectif : Les deux nodes Proxmox sont opérationnels et les 6 VMs sont créées via Terraform depuis du code HCL versionné.</div>
+      <div class="ticket-grid">
+        <div class="ticket"><span class="ticket-prio p0">P0</span><span class="ticket-id">INF-01</span><span class="ticket-text">Installer Proxmox VE 8.x sur Node 1 (ISO → configuration réseau bridges vmbr0/vmbr1)</span></div>
+        <div class="ticket"><span class="ticket-prio p0">P0</span><span class="ticket-id">INF-02</span><span class="ticket-text">Installer Proxmox VE 8.x sur Node 2 (même procédure, réseau management 192.168.2.x)</span></div>
+        <div class="ticket"><span class="ticket-prio p0">P0</span><span class="ticket-id">INF-03</span><span class="ticket-text">Configurer provider Terraform bpg/proxmox (backend state local ou S3 compatible)</span></div>
+        <div class="ticket"><span class="ticket-prio p0">P0</span><span class="ticket-id">INF-04</span><span class="ticket-text">Créer module Terraform proxmox-vm réutilisable (cpu, ram, network, cloudinit)</span></div>
+        <div class="ticket"><span class="ticket-prio p0">P0</span><span class="ticket-id">INF-05</span><span class="ticket-text">Créer les 3 VMs de S1 via terraform apply (pfSense, NetBox, ELK)</span></div>
+        <div class="ticket"><span class="ticket-prio p0">P0</span><span class="ticket-id">INF-06</span><span class="ticket-text">Créer les 3 VMs de S2 via terraform apply (pfSense, Bastion, WebServer)</span></div>
+        <div class="ticket"><span class="ticket-prio p1">P1</span><span class="ticket-id">INF-07</span><span class="ticket-text">Configurer cloud-init pour les VMs Ubuntu (hostname, SSH keys, réseau statique)</span></div>
+        <div class="ticket"><span class="ticket-prio p1">P1</span><span class="ticket-id">INF-08</span><span class="ticket-text">Tester snapshots automatiques avant déploiement (hook Terraform null_resource)</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sprint">
+    <div class="sprint-header">
+      <div class="sprint-title">🛡️ Sprint 2 — pfSense + OpenVPN</div>
+      <div class="sprint-meta">
+        <span class="sprint-dur">Semaines 2-3</span>
+        <span class="badge badge-green">RÉSEAU</span>
+      </div>
+    </div>
+    <div class="sprint-body">
+      <div class="sprint-goal">Objectif : Tunnel VPN site-à-site opérationnel, règles firewall appliquées, DNS cross-site fonctionnel. Test de ping 10.1.0.x ↔ 10.2.0.x réussi.</div>
+      <div class="ticket-grid">
+        <div class="ticket"><span class="ticket-prio p0">P0</span><span class="ticket-id">NET-01</span><span class="ticket-text">Installer pfSense CE 2.7 sur VM1-S1 (ISO), configurer WAN + LAN, accès WebGUI</span></div>
+        <div class="ticket"><span class="ticket-prio p0">P0</span><span class="ticket-id">NET-02</span><span class="ticket-text">Installer pfSense CE 2.7 sur VM1-S2, configurer WAN + LAN + DMZ (3 interfaces)</span></div>
+        <div class="ticket"><span class="ticket-prio p0">P0</span><span class="ticket-id">NET-03</span><span class="ticket-text">Créer CA interne pfSense S1 (EasyRSA, RSA 4096) + certificats serveur et site2.crt</span></div>
+        <div class="ticket"><span class="ticket-prio p0">P0</span><span class="ticket-id">NET-04</span><span class="ticket-text">Configurer OpenVPN serveur sur pfSense S1 (UDP 1194, AES-256-GCM, TLS auth)</span></div>
+        <div class="ticket"><span class="ticket-prio p0">P0</span><span class="ticket-id">NET-05</span><span class="ticket-text">Configurer OpenVPN client sur pfSense S2, importer certificat, tester connexion</span></div>
+        <div class="ticket"><span class="ticket-prio p0">P0</span><span class="ticket-id">NET-06</span><span class="ticket-text">Configurer routes statiques + iroutes pour les subnets S1 et S2</span></div>
+        <div class="ticket"><span class="ticket-prio p0">P0</span><span class="ticket-id">NET-07</span><span class="ticket-text">Appliquer règles firewall WAN/LAN S1 (playbook Ansible fauxAPI)</span></div>
+        <div class="ticket"><span class="ticket-prio p0">P0</span><span class="ticket-id">NET-08</span><span class="ticket-text">Appliquer règles firewall WAN/LAN/DMZ S2 (playbook Ansible fauxAPI)</span></div>
+        <div class="ticket"><span class="ticket-prio p1">P1</span><span class="ticket-id">NET-09</span><span class="ticket-text">Configurer DNS Unbound S1 (zone site1.local) + forwarding vers S2 pour site2.local</span></div>
+        <div class="ticket"><span class="ticket-prio p1">P1</span><span class="ticket-id">NET-10</span><span class="ticket-text">Configurer DNS Unbound S2 (zone site2.local) + forwarding vers S1 pour site1.local</span></div>
+        <div class="ticket"><span class="ticket-prio p1">P1</span><span class="ticket-id">NET-11</span><span class="ticket-text">Tester résolution DNS cross-site (nslookup netbox.site1.local depuis S2)</span></div>
+        <div class="ticket"><span class="ticket-prio p2">P2</span><span class="ticket-id">NET-12</span><span class="ticket-text">Documenter procédure kill switch niveau 1 (VPN only) et tester le recovery</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sprint">
+    <div class="sprint-header">
+      <div class="sprint-title">📋 Sprint 3 — NetBox + ELK + Bastion</div>
+      <div class="sprint-meta">
+        <span class="sprint-dur">Semaines 4-5</span>
+        <span class="badge badge-blue">SERVICES</span>
+      </div>
+    </div>
+    <div class="sprint-body">
+      <div class="sprint-goal">Objectif : Services core déployés et fonctionnels. Les logs de tous les composants arrivent dans Elasticsearch. NetBox contient la représentation initiale de l'infra.</div>
+      <div class="ticket-grid">
+        <div class="ticket"><span class="ticket-prio p0">P0</span><span class="ticket-id">SVC-01</span><span class="ticket-text">Déployer NetBox via Docker Compose sur VM2-S1 (rôle Ansible dédié)</span></div>
+        <div class="ticket"><span class="ticket-prio p0">P0</span><span class="ticket-id">SVC-02</span><span class="ticket-text">Peupler NetBox : Sites, Prefixes, Devices, VMs, Interfaces, VPN Tunnel objet</span></div>
+        <div class="ticket"><span class="ticket-prio p0">P0</span><span class="ticket-id">SVC-03</span><span class="ticket-text">Déployer Elasticsearch + Kibana sur VM3-S1 (Docker Compose, Heap 2GB, TLS)</span></div>
+        <div class="ticket"><span class="ticket-prio p0">P0</span><span class="ticket-id">SVC-04</span><span class="ticket-text">Installer et configurer Filebeat sur VM2 et VM3 de S1 (modules system, auditd)</span></div>
+        <div class="ticket"><span class="ticket-prio p0">P0</span><span class="ticket-id">SVC-05</span><span class="ticket-text">Installer Filebeat sur toutes les VMs de S2 (envoi vers ES S1 via VPN TCP 5044)</span></div>
+        <div class="ticket"><span class="ticket-prio p0">P0</span><span class="ticket-id">SVC-06</span><span class="ticket-text">Configurer Filebeat pour pfSense S1 et S2 (logs firewall + OpenVPN via syslog UDP)</span></div>
+        <div class="ticket"><span class="ticket-prio p0">P0</span><span class="ticket-id">SVC-07</span><span class="ticket-text">Déployer Bastion SSH (VM2-S2) : hardening sshd_config, fail2ban, bannière légale</span></div>
+        <div class="ticket"><span class="ticket-prio p1">P1</span><span class="ticket-id">SVC-08</span><span class="ticket-text">Déployer site web NGINX sur VM3-S2 (accessible LAN uniquement, test depuis S1 via VPN)</span></div>
+        <div class="ticket"><span class="ticket-prio p1">P1</span><span class="ticket-id">SVC-09</span><span class="ticket-text">Configurer ILM Elasticsearch (hot 7j → warm 30j → delete) via Kibana ou API</span></div>
+        <div class="ticket"><span class="ticket-prio p1">P1</span><span class="ticket-id">SVC-10</span><span class="ticket-text">Importer dashboards Kibana : Security Overview, VPN Status, Firewall Analysis</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sprint">
+    <div class="sprint-header">
+      <div class="sprint-title">🤖 Sprint 4 — Automatisation IaC Complète</div>
+      <div class="sprint-meta">
+        <span class="sprint-dur">Semaines 6-7</span>
+        <span class="badge badge-green">AUTOMATION</span>
+      </div>
+    </div>
+    <div class="sprint-body">
+      <div class="sprint-goal">Objectif : L'infrastructure entière est déployable depuis zéro en &lt; 2h via Terraform + Ansible. Aucune étape manuelle non documentée.</div>
+      <div class="ticket-grid">
+        <div class="ticket"><span class="ticket-prio p0">P0</span><span class="ticket-id">IAC-01</span><span class="ticket-text">Écrire script pynetbox complet : sync Proxmox API → NetBox (VMs, IPs, statuts)</span></div>
+        <div class="ticket"><span class="ticket-prio p0">P0</span><span class="ticket-id">IAC-02</span><span class="ticket-text">Configurer cron toutes les 15min pour pynetbox, tester avec création/suppression de VM test</span></div>
+        <div class="ticket"><span class="ticket-prio p0">P0</span><span class="ticket-id">IAC-03</span><span class="ticket-text">Compléter rôle Ansible "common" (hardening OS : SSH, unattended-upgrades, auditd, fail2ban)</span></div>
+        <div class="ticket"><span class="ticket-prio p0">P0</span><span class="ticket-id">IAC-04</span><span class="ticket-text">Compléter rôle Ansible "netbox" (idempotent : Docker Compose, migrations, superuser)</span></div>
+        <div class="ticket"><span class="ticket-prio p0">P0</span><span class="ticket-id">IAC-05</span><span class="ticket-text">Compléter rôle Ansible "elk" (Elasticsearch + Kibana + ILM config via API)</span></div>
+        <div class="ticket"><span class="ticket-prio p0">P0</span><span class="ticket-id">IAC-06</span><span class="ticket-text">Compléter rôle Ansible "bastion" (sshd_config, fail2ban, bannière, clés autorisées)</span></div>
+        <div class="ticket"><span class="ticket-prio p0">P0</span><span class="ticket-id">IAC-07</span><span class="ticket-text">Écrire playbook site.yml master qui orchestre le déploiement complet en ordre</span></div>
+        <div class="ticket"><span class="ticket-prio p1">P1</span><span class="ticket-id">IAC-08</span><span class="ticket-text">Chiffrer tous les secrets (tokens NetBox, clés ES, creds pfSense) avec SOPS</span></div>
+        <div class="ticket"><span class="ticket-prio p2">P2</span><span class="ticket-id">IAC-09</span><span class="ticket-text">CI GitHub Actions : lint Terraform + Ansible sur chaque PR, badge status dans README</span></div>
+        <div class="ticket"><span class="ticket-prio p2">P2</span><span class="ticket-id">IAC-10</span><span class="ticket-text">Tester le "rebuild from scratch" complet sur un environnement de test propre</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sprint">
+    <div class="sprint-header">
+      <div class="sprint-title">🔒 Sprint 5 — Sécurité, Tests & Hardening Final</div>
+      <div class="sprint-meta">
+        <span class="sprint-dur">Semaines 8-9</span>
+        <span class="badge badge-red">SÉCURITÉ</span>
+      </div>
+    </div>
+    <div class="sprint-body">
+      <div class="sprint-goal">Objectif : Audit de sécurité complet, kill switch testé à tous les niveaux, tests de pénétration basiques documentés, DRP rédigé et validé.</div>
+      <div class="ticket-grid">
+        <div class="ticket"><span class="ticket-prio p0">P0</span><span class="ticket-id">SEC-01</span><span class="ticket-text">Tester kill switch niveau 1 (VPN coupé) : validation de l'isolation + procédure de recovery</span></div>
+        <div class="ticket"><span class="ticket-prio p0">P0</span><span class="ticket-id">SEC-02</span><span class="ticket-text">Tester kill switch niveau 2 (WAN S2 bloqué) : accès console Proxmox uniquement</span></div>
+        <div class="ticket"><span class="ticket-prio p0">P0</span><span class="ticket-id">SEC-03</span><span class="ticket-text">Audit des règles pfSense : vérification qu'aucun port inattendu n'est ouvert (nmap externe)</span></div>
+        <div class="ticket"><span class="ticket-prio p0">P0</span><span class="ticket-id">SEC-04</span><span class="ticket-text">Test intrusion basique sur Bastion SSH (Hydra brute-force → vérifier bannissement fail2ban)</span></div>
+        <div class="ticket"><span class="ticket-prio p0">P0</span><span class="ticket-id">SEC-05</span><span class="ticket-text">Vérifier que Web Server S2 n'est PAS accessible depuis Internet (test curl externe)</span></div>
+        <div class="ticket"><span class="ticket-prio p0">P0</span><span class="ticket-id">SEC-06</span><span class="ticket-text">Vérifier que Kibana/NetBox ne sont PAS accessibles depuis Internet</span></div>
+        <div class="ticket"><span class="ticket-prio p1">P1</span><span class="ticket-id">SEC-07</span><span class="ticket-text">Audit CIS Benchmark basique sur les VMs Ubuntu (lynis audit system)</span></div>
+        <div class="ticket"><span class="ticket-prio p1">P1</span><span class="ticket-id">SEC-08</span><span class="ticket-text">Vérifier expiration des certificats OpenVPN et documenter procédure de renouvellement</span></div>
+        <div class="ticket"><span class="ticket-prio p1">P1</span><span class="ticket-id">SEC-09</span><span class="ticket-text">Rédiger DRP (Disaster Recovery Plan) : scénarios de panne, RTO/RPO, procédures de restore</span></div>
+        <div class="ticket"><span class="ticket-prio p2">P2</span><span class="ticket-id">SEC-10</span><span class="ticket-text">Configurer alertes Kibana (> 5 connexions SSH échouées en 5min → alerte email)</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sprint">
+    <div class="sprint-header">
+      <div class="sprint-title">📖 Sprint 6 — Documentation & Keynote</div>
+      <div class="sprint-meta">
+        <span class="sprint-dur">Semaine 10</span>
+        <span class="badge badge-green">DELIVERY</span>
+      </div>
+    </div>
+    <div class="sprint-body">
+      <div class="sprint-goal">Objectif : Documentation complète, professionnelle et reproductible. Démo live préparée. Rapport final validé avec screenshots.</div>
+      <div class="ticket-grid">
+        <div class="ticket"><span class="ticket-prio p0">P0</span><span class="ticket-id">DOC-01</span><span class="ticket-text">Runbook "Déploiement from scratch" : toutes les étapes dans l'ordre, commandes exactes</span></div>
+        <div class="ticket"><span class="ticket-prio p0">P0</span><span class="ticket-id">DOC-02</span><span class="ticket-text">Runbook "Ajout d'un Site 3" : procédure standard reproductible, convention d'adressage</span></div>
+        <div class="ticket"><span class="ticket-prio p0">P0</span><span class="ticket-id">DOC-03</span><span class="ticket-text">Diagramme LLD final (draw.io) avec tous les flux, zones, IPs et ports</span></div>
+        <div class="ticket"><span class="ticket-prio p0">P0</span><span class="ticket-id">DOC-04</span><span class="ticket-text">Rapport technique final avec screenshots : chaque composant, chaque test, chaque dashboard</span></div>
+        <div class="ticket"><span class="ticket-prio p0">P0</span><span class="ticket-id">DOC-05</span><span class="ticket-text">Vérification finale : tous les secrets chiffrés, README à jour, CI verte</span></div>
+        <div class="ticket"><span class="ticket-prio p1">P1</span><span class="ticket-id">DOC-06</span><span class="ticket-text">Préparer script de démo keynote (ordre des actions, cas nominaux et cas de panne)</span></div>
+        <div class="ticket"><span class="ticket-prio p2">P2</span><span class="ticket-id">DOC-07</span><span class="ticket-text">BONUS : runbook "Onboarding Site 3" complet avec Terraform module + Ansible playbook</span></div>
+        <div class="ticket"><span class="ticket-prio p2">P2</span><span class="ticket-id">DOC-08</span><span class="ticket-text">BONUS : Dashboard Kibana avancé avec alerting Slack/email configuré</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STRATÉGIE DE TESTS -->
+  <h3 style="font-family:var(--font-display);font-size:24px;margin:40px 0 20px;color:var(--blue-bright);">5.5 — Stratégie de Tests</h3>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-head"><span class="card-icon">🔌</span><span class="card-label">Tests de connectivité</span></div>
+      <ul class="blist">
+        <li>Ping cross-site (S1 → S2, S2 → S1)</li>
+        <li>Résolution DNS cross-site (site1.local ↔ site2.local)</li>
+        <li>Accès Bastion depuis Internet (TCP 2222)</li>
+        <li>ProxyJump depuis Bastion vers VMs internes</li>
+        <li>Vérification que Web est bloqué depuis WAN</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="card-icon">🔒</span><span class="card-label">Tests de sécurité</span></div>
+      <ul class="blist">
+        <li>nmap scan WAN → seuls les ports attendus ouverts</li>
+        <li>Brute-force SSH → bannissement fail2ban vérifié</li>
+        <li>Test kill switch (tous niveaux) + recovery</li>
+        <li>Chiffrement VPN : tcpdump → aucun texte clair</li>
+        <li>Audit lynis sur VMs Ubuntu</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="card-icon">📊</span><span class="card-label">Tests d'observabilité</span></div>
+      <ul class="blist">
+        <li>Logs de toutes les VMs dans Kibana (vérifier index)</li>
+        <li>Logs pfSense (règles bloquées visibles dans Kibana)</li>
+        <li>Logs VPN (connect/disconnect dans ELK)</li>
+        <li>Alerte Kibana déclenchée sur test simulé</li>
+        <li>ILM : index hot → warm visible après 7j (simulé)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="card-icon">🤖</span><span class="card-label">Tests IaC (idempotence)</span></div>
+      <ul class="blist">
+        <li><code>terraform plan</code> → 0 changements sur infra stable</li>
+        <li>Ansible playbook x2 → aucun changement inattendu</li>
+        <li>CI : PR sans erreur lint (tflint, ansible-lint)</li>
+        <li>Rebuild from scratch testé sur env propre</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="card-icon">💥</span><span class="card-label">Tests de résilience</span></div>
+      <ul class="blist">
+        <li>Arrêt VM pfSense S2 → ELK détecte la panne</li>
+        <li>Restart tunnel VPN → reconnexion automatique</li>
+        <li>Snapshot + rollback test sur pfSense</li>
+        <li>DRP : restore complète d'une VM depuis snapshot</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="card-icon">📋</span><span class="card-label">Tests IPAM (NetBox)</span></div>
+      <ul class="blist">
+        <li>Créer une VM de test → apparition auto dans NetBox</li>
+        <li>Supprimer la VM → statut "inactive" dans NetBox</li>
+        <li>Changer l'IP d'une VM → mise à jour NetBox en &lt;15min</li>
+        <li>Webhook NetBox → trigger Ansible vérifié</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════════════════
+     06 — GESTION DE PROJET
+════════════════════════════════════════════════════════ -->
+<section id="gestion">
+  <div class="sec-header">
+    <span class="sec-num">// 06 · Gestion de Projet</span>
+    <h2 class="sec-title">Registre des risques<br>& suivi</h2>
+    <p class="sec-desc">Identification proactive des risques techniques et organisationnels, avec leur probabilité, impact, et plan de mitigation. La gestion des risques est une composante essentielle d'un projet d'infrastructure en production.</p>
+  </div>
+
+  <div class="risk-matrix">
+    <div class="risk-card critical">
+      <div class="risk-level">🔴 CRITIQUE</div>
+      <div class="risk-name">Kill Switch irréversible</div>
+      <div class="risk-desc">Une procédure de kill switch mal conçue coupe l'accès de management → impossibilité de recovery sans intervention physique.</div>
+      <div class="risk-mit">
+        <div class="risk-mit-label">Mitigation</div>
+        Le réseau de management Proxmox (192.168.x.x) ne passe JAMAIS par pfSense. Il est hors-bande par conception. Le kill switch ne peut jamais couper cet accès. Procédure documentée + testée avant production.
+      </div>
+    </div>
+    <div class="risk-card critical">
+      <div class="risk-level">🔴 CRITIQUE</div>
+      <div class="risk-name">Secrets exposés dans Git</div>
+      <div class="risk-desc">Commit accidentel de tokens API, mots de passe, clés privées dans le repository Git (public ou privé).</div>
+      <div class="risk-mit">
+        <div class="risk-mit-label">Mitigation</div>
+        SOPS chiffre tous les fichiers de secrets avant commit. .gitignore bloque les fichiers .key, .pem, .env. Pre-commit hook avec truffleHog scanne chaque commit.
+      </div>
+    </div>
+    <div class="risk-card high">
+      <div class="risk-level">🟡 ÉLEVÉ</div>
+      <div class="risk-name">Ressources insuffisantes</div>
+      <div class="risk-desc">ELK Stack (3 GB RAM min) + 5 autres VMs sur un seul serveur physique → RAM insuffisante, swap, performances dégradées.</div>
+      <div class="risk-mit">
+        <div class="risk-mit-label">Mitigation</div>
+        Profiler avant déploiement ELK. Limiter heap JVM à 1.5 GB. Évaluer LXC pour NetBox (moins lourd que KVM). Fallback : Loki+Grafana si ELK non viable.
+      </div>
+    </div>
+    <div class="risk-card high">
+      <div class="risk-level">🟡 ÉLEVÉ</div>
+      <div class="risk-name">Tunnel VPN instable / NAT</div>
+      <div class="risk-desc">Si les deux sites sont derrière du NAT (double-NAT), l'UDP 1194 peut ne pas traverser correctement → tunnel intermittent.</div>
+      <div class="risk-mit">
+        <div class="risk-mit-label">Mitigation</div>
+        Configurer port forwarding UDP 1194 sur le routeur physique de S1. Tester la stabilité avec ping continu sur 24h. Envisager OpenVPN over TCP 443 si UDP bloqué.
+      </div>
+    </div>
+    <div class="risk-card high">
+      <div class="risk-level">🟡 ÉLEVÉ</div>
+      <div class="risk-name">API pfSense (fauxAPI) instable</div>
+      <div class="risk-desc">fauxAPI n'est pas une API officielle. Compatibilité fragile avec les mises à jour pfSense, comportement imprévisible.</div>
+      <div class="risk-mit">
+        <div class="risk-mit-label">Mitigation</div>
+        Figer la version pfSense pendant le projet. Documenter la configuration manuelle comme fallback. Tester les playbooks Ansible sur snapshot avant de les appliquer en production.
+      </div>
+    </div>
+    <div class="risk-card medium">
+      <div class="risk-level">🔵 MODÉRÉ</div>
+      <div class="risk-name">Certificats OpenVPN expirés</div>
+      <div class="risk-desc">Les certificats X.509 ont une durée de validité. Si le certificat client expire, le tunnel ne peut plus s'établir.</div>
+      <div class="risk-mit">
+        <div class="risk-mit-label">Mitigation</div>
+        Générer des certificats avec validité 2 ans. Créer un cron qui alerte 30j avant expiration. Documenter la procédure de renouvellement dans le runbook.
+      </div>
+    </div>
+  </div>
+
+  <h3 style="font-family:var(--font-display);font-size:22px;margin:40px 0 16px;color:var(--blue-bright);">Métriques de suivi de projet</h3>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-head"><span class="card-icon">📈</span><span class="card-label">Vélocité</span></div>
+      <p>Tickets complétés par sprint (DoD respectée). Objectif : 8-12 tickets/sprint. Revue du backlog à mi-sprint si blocage.</p>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="card-icon">🚧</span><span class="card-label">Blockers</span></div>
+      <p>Label "BLOCKED" dans GitHub Issues. Revue quotidienne. Escalade instructeur si bloqué > 48h. Documentation du blocker et de sa résolution.</p>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="card-icon">✅</span><span class="card-label">CI Status</span></div>
+      <p>Badge CI dans README. Aucune PR mergée avec CI rouge. Lint Terraform + Ansible obligatoire. Qualité du code versionné en continu.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════════════════
+     07 — SÉCURITÉ & KILL SWITCH
+════════════════════════════════════════════════════════ -->
+<section id="securite">
+  <div class="sec-header">
+    <span class="sec-num">// 07 · Sécurité & Kill Switch</span>
+    <h2 class="sec-title">Défense en profondeur<br>& coupure d'urgence</h2>
+    <p class="sec-desc">La sécurité n'est pas une fonctionnalité ajoutée — c'est une propriété émergeant de l'architecture. Chaque couche compense les faiblesses des autres.</p>
+  </div>
+
+  <div class="grid-2">
+    <div class="card span-2">
+      <div class="card-head"><span class="card-icon">🏛️</span><span class="card-label">Principes architecturaux de sécurité</span></div>
+      <ul class="blist">
+        <li><strong>Deny by default :</strong> pfSense bloque tout ce qui n'est pas explicitement autorisé. Pas de règle "any/any" permissive.</li>
+        <li><strong>Least privilege :</strong> chaque VM n'a accès qu'aux ressources dont elle a strictement besoin. ELK ne peut pas accéder à pfSense. Le Bastion ne peut pas accéder à NetBox directement.</li>
+        <li><strong>Segmentation réseau :</strong> LAN / DMZ / VPN sont des zones séparées avec des règles inter-zones explicites. Le Bastion en DMZ est isolé du LAN même en cas de compromission.</li>
+        <li><strong>Chiffrement en transit :</strong> tout le trafic inter-sites passe dans le tunnel AES-256-GCM. Les logs de S2 voyagent vers S1 chiffrés via le VPN.</li>
+        <li><strong>Logs immuables centralisés :</strong> les logs partent immédiatement vers S1. Un attaquant qui compromet une VM S2 ne peut pas effacer les traces déjà envoyées.</li>
+        <li><strong>Surface d'attaque minimale :</strong> seuls 2 ports sont ouverts sur le WAN de l'infra entière : UDP 1194 (VPN) et TCP 2222 (Bastion). Tout le reste est bloqué.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 style="font-family:var(--font-display);font-size:22px;margin:32px 0 16px;color:var(--blue-bright);">Kill Switch — 3 niveaux d'isolation</h3>
+  <div class="grid-3">
+    <div class="card" style="border-color:rgba(251,191,36,0.3)">
+      <div class="card-head"><span class="card-icon">⚡</span><span class="card-label" style="color:var(--amber)">Niveau 1 — VPN uniquement</span></div>
+      <p><strong>Action :</strong> Désactiver l'interface OpenVPN sur pfSense S1.</p>
+      <p><strong>Effet :</strong> Les deux sites ne communiquent plus. S1 reste accessible, S2 reste accessible localement. Aucun trafic inter-sites.</p>
+      <p><strong>Recovery :</strong> Réactiver l'interface OpenVPN depuis la WebGUI pfSense S1 (accessible via LAN ou console Proxmox).</p>
+    </div>
+    <div class="card" style="border-color:rgba(251,191,36,0.4)">
+      <div class="card-head"><span class="card-icon">🔴</span><span class="card-label" style="color:var(--amber)">Niveau 2 — Isolation WAN S2</span></div>
+      <p><strong>Action :</strong> Créer une règle floating "deny any/any" sur l'interface WAN de pfSense S2, ou désactiver l'interface WAN.</p>
+      <p><strong>Effet :</strong> S2 est totalement isolé d'Internet et de S1. Les VMs S2 ne communiquent que localement entre elles.</p>
+      <p><strong>Recovery :</strong> Console Proxmox Node 2 uniquement (hors-bande, réseau 192.168.2.x).</p>
+    </div>
+    <div class="card" style="border-color:rgba(248,113,113,0.3)">
+      <div class="card-head"><span class="card-icon">💀</span><span class="card-label" style="color:var(--red)">Niveau 3 — Isolation totale</span></div>
+      <p><strong>Action :</strong> Bloquer WAN S1 + WAN S2. Toute communication externe est impossible.</p>
+      <p><strong>Effet :</strong> L'infrastructure entière est dark. Aucun accès externe possible.</p>
+      <p><strong>Recovery :</strong> Consoles Proxmox Node 1 et Node 2 (accès physique ou réseau 192.168.x.x). Le réseau de management n'est JAMAIS affecté.</p>
+    </div>
+  </div>
+
+  <div class="callout danger">
+    <div class="callout-icon">⚠️</div>
+    <div class="callout-body">
+      <div class="callout-title">Règle absolue du Kill Switch</div>
+      <p>Les réseaux de management Proxmox (192.168.1.0/24 et 192.168.2.0/24) ne transitent <strong>jamais</strong> par pfSense. Ils sont directement connectés aux interfaces physiques des nodes Proxmox, hors de toute règle de filtrage. Même le kill switch le plus radical (niveau 3) ne peut pas couper l'accès console. C'est la garantie que l'infrastructure reste récupérable dans tous les scénarios.</p>
+    </div>
+  </div>
+
+  <h3 style="font-family:var(--font-display);font-size:22px;margin:32px 0 16px;color:var(--blue-bright);">Script kill-switch.sh</h3>
+  <div class="code">
+    <pre><span class="cm">#!/bin/bash</span>
+<span class="cm"># CIA Infrastructure — Kill Switch Script</span>
+<span class="cm"># Usage: ./kill-switch.sh [vpn|wan-s2|wan-s1|full|recover-vpn|status]</span>
+
+<span class="ck">PFSENSE_S1</span>=<span class="cv">"10.1.0.1"</span>
+<span class="ck">PFSENSE_S2</span>=<span class="cv">"10.2.0.1"</span>
+<span class="ck">LOG_FILE</span>=<span class="cv">"/var/log/killswitch.log"</span>
+
+<span class="cp">log()</span> { echo "<span class="cs">$(date -Is) [KILLSWITCH] $1</span>" | tee -a <span class="cv">$LOG_FILE</span>; }
+
+<span class="ck">case</span> $1 <span class="ck">in</span>
+  <span class="cv">vpn</span>)
+    log <span class="cs">"LEVEL-1: Couper tunnel OpenVPN sur pfSense S1"</span>
+    ssh admin@<span class="cv">$PFSENSE_S1</span> <span class="cs">'pfSsh.php playback disableint ovpns1'</span>
+    log <span class="cs">"VPN coupé. Recovery: ssh admin@$PFSENSE_S1 → activer ovpns1"</span>
+    ;;
+  <span class="cv">wan-s2</span>)
+    log <span class="cs">"LEVEL-2: Isoler Site 2 WAN"</span>
+    ssh admin@<span class="cv">$PFSENSE_S2</span> <span class="cs">'pfSsh.php playback disableint wan'</span>
+    log <span class="cs">"WAN S2 bloqué. Recovery: console Proxmox Node 2 uniquement"</span>
+    ;;
+  <span class="cv">recover-vpn</span>)
+    log <span class="cs">"RECOVERY: Réactiver tunnel OpenVPN"</span>
+    ssh admin@<span class="cv">$PFSENSE_S1</span> <span class="cs">'pfSsh.php playback enableint ovpns1'</span>
+    log <span class="cs">"Tunnel VPN réactivé."</span>
+    ;;
+  <span class="cv">status</span>)
+    echo <span class="cs">"=== VPN Status ==="</span>
+    ssh admin@<span class="cv">$PFSENSE_S1</span> <span class="cs">'ifconfig ovpns1 | grep status'</span>
+    ;;
+<span class="ck">esac</span></pre>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════════════════
+     08 — RUNBOOK
+════════════════════════════════════════════════════════ -->
+<section id="runbook">
+  <div class="sec-header">
+    <span class="sec-num">// 08 · Runbook & Annexes</span>
+    <h2 class="sec-title">Runbooks &<br>Documentation opérationnelle</h2>
+    <p class="sec-desc">Un runbook est une documentation opérationnelle : qui fait quoi, dans quel ordre, avec quelles commandes exactes. L'objectif est que quelqu'un qui n'a jamais vu l'infra puisse la reconstruire et l'opérer depuis ce document.</p>
+  </div>
+
+  <h3 style="font-family:var(--font-display);font-size:22px;margin-bottom:20px;color:var(--blue-bright);">Ordre de déploiement — from scratch</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>#</th><th>Action</th><th>Outil</th><th>Durée</th><th>Validation</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Installer Proxmox VE 8.x sur Node 1 (ISO USB)</td><td>Manuel</td><td>30 min</td><td>Interface web port 8006 accessible</td></tr>
+        <tr><td>2</td><td>Installer Proxmox VE 8.x sur Node 2 (ISO USB)</td><td>Manuel</td><td>30 min</td><td>Interface web port 8006 accessible</td></tr>
+        <tr><td>3</td><td>Configurer les bridges réseau Proxmox (vmbr0, vmbr1, vmbr2)</td><td>Ansible / Manuel</td><td>20 min</td><td><code>ip a</code> → bridges présents</td></tr>
+        <tr><td>4</td><td>Créer les 6 VMs via <code>terraform apply</code></td><td>Terraform</td><td>15 min</td><td>6 VMs visibles dans Proxmox</td></tr>
+        <tr><td>5</td><td>Installer pfSense S1 (ISO Proxmox Console) + config WAN/LAN</td><td>Manuel + Ansible</td><td>45 min</td><td>WebGUI pfSense S1 accessible</td></tr>
+        <tr><td>6</td><td>Installer pfSense S2 + config WAN/LAN/DMZ</td><td>Manuel + Ansible</td><td>45 min</td><td>WebGUI pfSense S2 accessible</td></tr>
+        <tr><td>7</td><td>Créer CA + certificats OpenVPN sur pfSense S1</td><td>pfSense WebGUI</td><td>20 min</td><td>CA visible dans Cert Manager</td></tr>
+        <tr><td>8</td><td>Configurer OpenVPN serveur S1 + client S2</td><td>pfSense WebGUI / Ansible</td><td>30 min</td><td>Ping 10.1.0.1 → 10.2.0.1 réussi</td></tr>
+        <tr><td>9</td><td>Appliquer règles firewall (playbook ansible pfsense.yml)</td><td>Ansible</td><td>20 min</td><td>nmap WAN → seuls ports attendus</td></tr>
+        <tr><td>10</td><td>Configurer DNS Unbound S1 + S2 + forwarding</td><td>Ansible</td><td>15 min</td><td>nslookup cross-site fonctionnel</td></tr>
+        <tr><td>11</td><td>Déployer NetBox (ansible-playbook -t netbox)</td><td>Ansible</td><td>20 min</td><td>http://netbox.site1.local accessible</td></tr>
+        <tr><td>12</td><td>Déployer ELK Stack (ansible-playbook -t elk)</td><td>Ansible</td><td>20 min</td><td>Kibana port 5601 accessible LAN S1</td></tr>
+        <tr><td>13</td><td>Déployer Filebeat sur toutes les VMs</td><td>Ansible</td><td>15 min</td><td>Index filebeat-* visible dans Kibana</td></tr>
+        <tr><td>14</td><td>Configurer Bastion SSH (ansible-playbook -t bastion)</td><td>Ansible</td><td>15 min</td><td>Connexion ProxyJump réussie</td></tr>
+        <tr><td>15</td><td>Déployer NGINX web server S2</td><td>Ansible</td><td>10 min</td><td>curl depuis LAN S1 via VPN → 200 OK</td></tr>
+        <tr><td>16</td><td>Activer cron pynetbox + vérifier sync NetBox</td><td>Script Python</td><td>15 min</td><td>VMs apparaissent dans NetBox</td></tr>
+        <tr><td>17</td><td>Tests end-to-end complets + validation kill switch</td><td>Manuel</td><td>60 min</td><td>Tous les tests de la section 5.5 ✓</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="font-family:var(--font-display);font-size:22px;margin:40px 0 20px;color:var(--blue-bright);">Convention d'extensibilité — Ajout d'un Site 3</h3>
+  <div class="callout success">
+    <div class="callout-icon">📐</div>
+    <div class="callout-body">
+      <div class="callout-title">Procédure standardisée d'ajout de site</div>
+      <p><strong>1.</strong> Créer un Proxmox Node 3, déployer 3 VMs via le module Terraform réutilisable (subnet 10.3.0.0/24 + DMZ 10.3.1.0/24).</p>
+      <p><strong>2.</strong> Générer le certificat client OpenVPN <code>site3.crt</code> signé par la CA de pfSense S1.</p>
+      <p><strong>3.</strong> Ajouter un <code>iroute 10.3.0.0/24</code> sur pfSense S1, créer les règles firewall pour le nouveau subnet.</p>
+      <p><strong>4.</strong> Ajouter le site dans NetBox (Site, Prefixes, Devices) — le script pynetbox peuplera les VMs automatiquement.</p>
+      <p><strong>5.</strong> Configurer DNS forwarding <code>site3.local</code> sur tous les pfSense. Pointer Filebeat S3 vers Elasticsearch S1.</p>
+      <p><strong>Temps estimé : 2-3 heures</strong> grâce à la modularisation Terraform et Ansible.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════════════════
+     CONCLUSION
+════════════════════════════════════════════════════════ -->
+<div class="flow-conclusion">
+  <h3>🔗 Vue d'ensemble — Comment tout s'articule</h3>
+  <p>Chaque technologie résout un problème précis. Ensemble, elles forment une infrastructure cohérente, sécurisée, automatisée et reproductible — au niveau de ce qu'on attend d'une architecture d'ingénierie moderne.</p>
+  <div class="flow-item"><div class="flow-num">1</div><div class="flow-txt"><strong>Proxmox VE</strong> héberge les 6 VMs (3/site) directement sur le matériel — isolation garantie par le hardware, API REST pour l'automatisation.</div></div>
+  <div class="flow-item"><div class="flow-num">2</div><div class="flow-txt"><strong>Terraform</strong> provisionne toutes les VMs depuis du code HCL versionné dans Git — reproductible, idempotent, déployable en 15 minutes.</div></div>
+  <div class="flow-item"><div class="flow-num">3</div><div class="flow-txt"><strong>Ansible</strong> configure chaque VM après création : installe les services, applique le hardening OS, déploie les configs — agentless, 100% idempotent.</div></div>
+  <div class="flow-item"><div class="flow-num">4</div><div class="flow-txt"><strong>pfSense</strong> (S1 + S2) filtre tout le trafic selon le principe deny-by-default, segmente les zones réseau, route le trafic inter-sites.</div></div>
+  <div class="flow-item"><div class="flow-num">5</div><div class="flow-txt"><strong>OpenVPN</strong> crée un tunnel AES-256-GCM authentifié par PKI — les deux réseaux ne font plus qu'un logiquement, tout le trafic inter-sites est chiffré.</div></div>
+  <div class="flow-item"><div class="flow-num">6</div><div class="flow-txt"><strong>NetBox</strong> documente automatiquement l'état IP et DCIM de l'infra en continu via pynetbox — jamais de dérive entre l'infra réelle et la documentation.</div></div>
+  <div class="flow-item"><div class="flow-num">7</div><div class="flow-txt"><strong>Filebeat</strong> collecte les logs de pfSense, OpenVPN, Bastion et toutes les VMs, et les envoie vers Elasticsearch via le tunnel VPN chiffré.</div></div>
+  <div class="flow-item"><div class="flow-num">8</div><div class="flow-txt"><strong>Elasticsearch + Kibana</strong> centralise, indexe et visualise tous les événements — logs immuables, alertes en temps réel, forensic post-incident.</div></div>
+  <div class="flow-item"><div class="flow-num">9</div><div class="flow-txt"><strong>Bastion SSH</strong> est le seul point d'entrée externe vers S2 — isolé en DMZ, chaque connexion auditée dans ELK, impossible de le bypasser.</div></div>
+  <div class="flow-item"><div class="flow-num">10</div><div class="flow-txt"><strong>Kill Switch</strong> à 3 niveaux permet une isolation d'urgence en secondes, avec recovery garantie via la console Proxmox hors-bande, quoi qu'il arrive.</div></div>
+</div>
+
+<div class="callout success" style="margin-top: 40px;">
+  <div class="callout-icon">📚</div>
+  <div class="callout-body">
+    <div class="callout-title">Ce que cette recherche m'a appris</div>
+    <p>La différence fondamentale entre un hyperviseur Type 1 et Type 2, et pourquoi ça change tout en production. Comment fonctionne réellement une PKI et pourquoi l'authentification par certificat est structurellement plus sûre qu'un mot de passe. Que "deny by default" n'est pas une option de sécurité mais le seul modèle sérieux. Que centraliser les logs est une nécessité de forensic sécurité, pas du confort opérationnel. Que l'IaC n'est pas de l'automatisation mais la garantie de reproductibilité et l'élimination des "snowflake servers". Et que la défense en profondeur — pfSense + DMZ + Bastion + VPN chiffré + logs centralisés — n'est pas redondante : chaque couche compense les faiblesses structurelles des autres.</p>
+  </div>
+</div>
+
+</main>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer>
+  <div class="ft-left">CIA · Cloud Infrastructure Architects · Epitech — Niveau Master Ingénierie Informatique</div>
+  <div class="ft-right">Dossier Technique Complet v3.0 · HLD · LLD · Technologies · Plan de Développement</div>
+</footer>
+
+</body>
+</html>
